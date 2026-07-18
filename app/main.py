@@ -1,15 +1,13 @@
 from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
-from fastapi.templating import Jinja2Templates
 
 from app.config import settings
-
+from app.routes.dashboard import router as dashboard_router
 
 app = FastAPI(
     title=settings.APP_NAME,
     version=settings.APP_VERSION,
 )
-
 
 app.mount(
     "/static",
@@ -17,18 +15,7 @@ app.mount(
     name="static",
 )
 
-
-templates = Jinja2Templates(
-    directory="templates",
-)
-
-
-@app.get("/")
-async def home():
-    return {
-        "message": settings.APP_NAME,
-        "version": settings.APP_VERSION,
-    }
+app.include_router(dashboard_router)
 
 
 @app.get("/health")

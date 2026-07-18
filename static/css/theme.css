@@ -1,0 +1,27 @@
+:root{
+
+    --soon-blue:#0B4EA2;
+
+    --soon-red:#E31E4D;
+
+    --soon-white:#FFFFFF;
+
+    --soon-light:#F5F7FA;
+
+    --soon-dark:#1F2937;
+
+    --sidebar-width:270px;
+
+    --header-height:70px;
+
+}
+
+body{
+
+    font-family:'Poppins',sans-serif;
+
+    background:var(--soon-light);
+
+    margin:0;
+
+}

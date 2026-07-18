@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+    <h2 class="mb-1">
+        Welcome {{ user }}
+    </h2>
+
+    <p class="text-muted mb-4">
+        Enterprise Intelligence Platform
+    </p>
+
+    <div class="row">
+
+        {% with title="Documents", value="125", icon="bi-file-earmark-text" %}
+            {% include "components/stat-card.html" %}
+        {% endwith %}
+
+        {% with title="AI Tasks", value="18", icon="bi-stars" %}
+            {% include "components/stat-card.html" %}
+        {% endwith %}
+
+        {% with title="Knowledge", value="54", icon="bi-book" %}
+            {% include "components/stat-card.html" %}
+        {% endwith %}
+
+        {% with title="Reports", value="7", icon="bi-bar-chart" %}
+            {% include "components/stat-card.html" %}
+        {% endwith %}
+
+    </div>
+
+</div>
+
+{% endblock %}
