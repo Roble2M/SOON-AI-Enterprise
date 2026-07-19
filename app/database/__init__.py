@@ -1,10 +1,9 @@
 from app.database.base import Base
 from app.database.database import engine
+from app.database.session import SessionLocal
 
-# Import all models
-from app.models.user import User
-from app.models.document import Document
-
-
-def init_db():
-    Base.metadata.create_all(bind=engine)
+__all__ = [
+    "Base",
+    "engine",
+    "SessionLocal",
+]
