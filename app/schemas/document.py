@@ -1,3 +1,5 @@
+from datetime import datetime
+
 from pydantic import BaseModel, ConfigDict
 
 
@@ -24,6 +26,9 @@ class DocumentRead(BaseModel):
     file_size: int
     checksum: str
     uploaded_by: str
+
+    created_at: datetime
+    updated_at: datetime
 
     model_config = ConfigDict(from_attributes=True)
 

@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <h2>📄 Document Center</h2>
+
+    <input
+        id="search"
+        class="form-control my-3"
+        placeholder="Search documents..."
+    >
+
+    <table class="table table-bordered">
+
+        <thead>
+
+        <tr>
+            <th>Name</th>
+            <th>Category</th>
+            <th>Type</th>
+            <th>Size</th>
+            <th>Actions</th>
+        </tr>
+
+        </thead>
+
+        <tbody id="documents-table">
+
+        </tbody>
+
+    </table>
+
+</div>
+
+<script src="/static/js/documents/documents.js"></script>
+
+{% endblock %}

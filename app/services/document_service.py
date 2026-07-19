@@ -25,5 +25,18 @@ class DocumentService:
             return False
 
         self.repository.delete(document)
-
         return True
+
+    def search_documents(
+        self,
+        search: str = "",
+        page: int = 1,
+        page_size: int = 20,
+    ):
+        skip = (page - 1) * page_size
+
+        return self.repository.search(
+            search=search,
+            skip=skip,
+            limit=page_size,
+        )

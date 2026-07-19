@@ -5,6 +5,7 @@ from app.config import settings
 from app.routes.dashboard import router as dashboard_router
 from app.routes.document import router as document_router
 from app.database.init_db import init_db
+from app.routes.document_page import router as document_page_router
 
 from contextlib import asynccontextmanager
 
@@ -28,6 +29,7 @@ app.mount(
 
 app.include_router(dashboard_router)
 app.include_router(document_router)
+app.include_router(document_page_router)
 
 @app.get("/health")
 async def health():

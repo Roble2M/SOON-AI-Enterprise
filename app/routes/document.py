@@ -1,11 +1,13 @@
 from pathlib import Path
 
 from fastapi import APIRouter, Depends, File, HTTPException, UploadFile
+from fastapi.responses import FileResponse
 
 from app.database.session import SessionLocal
 from app.repositories.document_repository import DocumentRepository
+from app.schemas.document import DocumentRead
+from app.schemas.response import ApiListResponse
 from app.services.document_service import DocumentService
-
 from app.utils.checksum import calculate_checksum
 from app.utils.file_storage import save_upload_file
 from app.utils.file_validation import (
@@ -25,20 +27,6 @@ def get_db():
         yield db
     finally:
         db.close()
-
-
-@router.get("/")
-def list_documents(db=Depends(get_db)):
-    repository = DocumentRepository(db)
-    service = DocumentService(repository)
-
-    documents = service.list_documents()
-
-    return {
-        "success": True,
-        "count": len(documents),
-        "data": documents,
-    }
 
 
 @router.post("/upload")
@@ -92,3 +80,65 @@ async def upload_document(
         "message": "Document uploaded successfully.",
         "document_id": document.id,
     }
+
+
+@router.get(
+    "/",
+    response_model=ApiListResponse[DocumentRead],
+)
+def list_documents(
+    search: str = "",
+    page: int = 1,
+    page_size: int = 20,
+    db=Depends(get_db),
+):
+    repository = DocumentRepository(db)
+    service = DocumentService(repository)
+
+    documents, total = service.search_documents(
+        search=search,
+        page=page,
+        page_size=page_size,
+    )
+
+    return ApiListResponse(
+        count=total,
+        data=[
+            DocumentRead.model_validate(doc)
+            for doc in documents
+        ],
+    )
+
+
+@router.get("/{document_id}/download")
+def download_document(
+    document_id: str,
+    db=Depends(get_db),
+):
+    repository = DocumentRepository(db)
+    service = DocumentService(repository)
+
+    document = service.get_document(document_id)
+
+    if document is None:
+        raise HTTPException(
+            status_code=404,
+            detail="Document not found",
+        )
+
+    file_path = Path(document.storage_path)
+
+    if not file_path.exists():
+        raise HTTPException(
+            status_code=404,
+            detail="File not found on disk",
+        )
+
+    return FileResponse(
+        path=file_path,
+        filename=document.original_name,
+        media_type=document.mime_type,
+        headers={
+            "Content-Disposition": f'attachment; filename="{document.original_name}"'
+        },
+    )
