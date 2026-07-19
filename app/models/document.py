@@ -11,12 +11,21 @@ class Document(BaseModel):
 
     original_name: Mapped[str] = mapped_column(String(255))
 
+    storage_path: Mapped[str] = mapped_column(String(500))
+
+    category: Mapped[str] = mapped_column(
+        String(100),
+        default="general",
+    )
+
     file_type: Mapped[str] = mapped_column(String(50))
 
+    mime_type: Mapped[str] = mapped_column(String(100))
+
     file_size: Mapped[int] = mapped_column(Integer)
+
+    checksum: Mapped[str] = mapped_column(String(64))
 
     uploaded_by: Mapped[str] = mapped_column(
         ForeignKey("users.id")
     )
-
-    upload_date: Mapped[str] = mapped_column(String(50))
