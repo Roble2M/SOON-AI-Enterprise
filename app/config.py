@@ -10,6 +10,9 @@ class Settings(BaseSettings):
     HOST: str = "127.0.0.1"
     PORT: int = 8000
 
+    UPLOAD_DIR: str = "uploads/documents"
+    MAX_UPLOAD_SIZE: int = 50 * 1024 * 1024
+
     DATABASE_URL: str = "sqlite:///data/soon_ai.db"
 
     OPENAI_API_KEY: str = ""
