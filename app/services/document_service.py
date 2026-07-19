@@ -27,6 +27,15 @@ class DocumentService:
         self.repository.delete(document)
         return True
 
+def delete_document(self, document_id: str):
+    document = self.repository.get_by_id(document_id)
+
+    if document is None:
+        return False
+
+    self.repository.delete(document)
+    return True
+
     def search_documents(
         self,
         search: str = "",

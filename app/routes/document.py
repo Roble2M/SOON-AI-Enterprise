@@ -142,3 +142,65 @@ def download_document(
             "Content-Disposition": f'attachment; filename="{document.original_name}"'
         },
     )
+
+@router.get("/{document_id}/preview")
+def preview_document(
+    document_id: str,
+    db=Depends(get_db),
+):
+    repository = DocumentRepository(db)
+    service = DocumentService(repository)
+
+    document = service.get_document(document_id)
+
+    if document is None:
+        raise HTTPException(
+            status_code=404,
+            detail="Document not found",
+        )
+
+    file_path = Path(document.storage_path)
+
+    if not file_path.exists():
+        raise HTTPException(
+            status_code=404,
+            detail="File not found on disk",
+        )
+
+    return FileResponse(
+        path=file_path,
+        media_type=document.mime_type,
+        headers={
+            "Content-Disposition": "inline"
+        },
+    )
+
+@router.delete("/{document_id}")
+def delete_document(
+    document_id: str,
+    db=Depends(get_db),
+):
+    repository = DocumentRepository(db)
+    service = DocumentService(repository)
+
+    document = service.get_document(document_id)
+
+    if document is None:
+        raise HTTPException(
+            status_code=404,
+            detail="Document not found",
+        )
+
+    file_path = Path(document.storage_path)
+
+    # Delete physical file if it exists
+    if file_path.exists():
+        file_path.unlink()
+
+    # Delete database record
+    service.delete_document(document_id)
+
+    return {
+        "success": True,
+        "message": "Document deleted successfully.",
+    }
