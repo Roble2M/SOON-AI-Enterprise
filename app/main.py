@@ -3,10 +3,21 @@ from fastapi.staticfiles import StaticFiles
 
 from app.config import settings
 from app.routes.dashboard import router as dashboard_router
+from app.routes.document import router as document_router
+from app.database.init_db import init_db
+
+from contextlib import asynccontextmanager
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    init_db()
+    yield
 
 app = FastAPI(
     title=settings.APP_NAME,
     version=settings.APP_VERSION,
+    lifespan=lifespan,
 )
 
 app.mount(
@@ -16,7 +27,7 @@ app.mount(
 )
 
 app.include_router(dashboard_router)
-
+app.include_router(document_router)
 
 @app.get("/health")
 async def health():
