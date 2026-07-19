@@ -27,15 +27,6 @@ class DocumentService:
         self.repository.delete(document)
         return True
 
-def delete_document(self, document_id: str):
-    document = self.repository.get_by_id(document_id)
-
-    if document is None:
-        return False
-
-    self.repository.delete(document)
-    return True
-
     def search_documents(
         self,
         search: str = "",
@@ -49,3 +40,13 @@ def delete_document(self, document_id: str):
             skip=skip,
             limit=page_size,
         )
+
+    def dashboard_stats(self):
+        return {
+            "total_documents": self.repository.count(),
+            "total_storage": self.repository.total_storage(),
+            "categories": self.repository.total_categories(),
+            "recent_uploads": len(
+                self.repository.recent_uploads()
+            ),
+        }

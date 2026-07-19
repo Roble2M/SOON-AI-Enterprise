@@ -1,4 +1,4 @@
-from sqlalchemy import or_
+from sqlalchemy import func, or_
 from sqlalchemy.orm import Session
 
 from app.models.document import Document
@@ -44,3 +44,25 @@ class DocumentRepository(BaseRepository[Document]):
         )
 
         return documents, total
+
+    def total_storage(self):
+        result = (
+            self.db.query(func.sum(Document.file_size))
+            .scalar()
+        )
+        return result or 0
+
+    def total_categories(self):
+        return (
+            self.db.query(Document.category)
+            .distinct()
+            .count()
+        )
+
+    def recent_uploads(self, limit: int = 5):
+        return (
+            self.db.query(Document)
+            .order_by(Document.created_at.desc())
+            .limit(limit)
+            .all()
+        )

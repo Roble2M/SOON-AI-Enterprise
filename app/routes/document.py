@@ -204,3 +204,15 @@ def delete_document(
         "success": True,
         "message": "Document deleted successfully.",
     }
+
+@router.get("/stats")
+def document_statistics(
+    db=Depends(get_db),
+):
+    repository = DocumentRepository(db)
+    service = DocumentService(repository)
+
+    return {
+        "success": True,
+        "data": service.dashboard_stats(),
+    }
