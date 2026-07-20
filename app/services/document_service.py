@@ -21,6 +21,9 @@ class DocumentService:
     def delete_document(self, document_id: str):
         document = self.repository.get_by_id(document_id)
 
+    def update_document(self, document):
+        return self.repository.update(document)
+
         if document is None:
             return False
 

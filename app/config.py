@@ -12,6 +12,10 @@ class Settings(BaseSettings):
 
     UPLOAD_DIR: str = "uploads/documents"
     MAX_UPLOAD_SIZE: int = 50 * 1024 * 1024
+    
+    SECRET_KEY: str = "CHANGE_ME"
+    ALGORITHM: str = "HS256"
+    ACCESS_TOKEN_EXPIRE_MINUTES: int = 60
 
     DATABASE_URL: str = "sqlite:///data/soon_ai.db"
 

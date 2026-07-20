@@ -2,7 +2,12 @@ from pathlib import Path
 
 from fastapi import APIRouter, Depends, File, HTTPException, UploadFile
 from fastapi.responses import FileResponse
-
+from app.ai.service import AIService
+from datetime import datetime, UTC
+from app.extractors.extractor import extract_text
+from app.schemas.ai import SummaryResponse
+from app.auth.dependencies import get_current_user
+from app.models.user import User
 from app.database.session import SessionLocal
 from app.repositories.document_repository import DocumentRepository
 from app.schemas.document import DocumentRead
@@ -28,11 +33,10 @@ def get_db():
     finally:
         db.close()
 
-
 @router.post("/upload")
 async def upload_document(
-    uploaded_by: str,
     file: UploadFile = File(...),
+    current_user: User = Depends(get_current_user),
     db=Depends(get_db),
 ):
     # Validate file extension
@@ -42,7 +46,6 @@ async def upload_document(
             detail="Unsupported file type.",
         )
 
-    # Read file to determine size
     content = await file.read()
 
     if not validate_size(len(content)):
@@ -51,13 +54,10 @@ async def upload_document(
             detail="File exceeds maximum size.",
         )
 
-    # Reset stream before saving
     file.file.seek(0)
 
-    # Save file
     filename, storage_path = save_upload_file(file)
 
-    # Generate checksum
     checksum = calculate_checksum(storage_path)
 
     repository = DocumentRepository(db)
@@ -72,7 +72,7 @@ async def upload_document(
         mime_type=file.content_type or "application/octet-stream",
         file_size=len(content),
         checksum=checksum,
-        uploaded_by=uploaded_by,
+        uploaded_by=current_user.id,
     )
 
     return {
@@ -204,6 +204,65 @@ def delete_document(
         "success": True,
         "message": "Document deleted successfully.",
     }
+
+@router.post(
+    "/{document_id}/summarize",
+    response_model=SummaryResponse,
+)
+def summarize_document(
+    document_id: str,
+    db=Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    repository = DocumentRepository(db)
+    service = DocumentService(repository)
+
+    document = service.get_document(document_id)
+
+    if document is None:
+        raise HTTPException(
+            status_code=404,
+            detail="Document not found.",
+        )
+
+    # Return cached summary if available
+    if document.summary:
+        return SummaryResponse(
+            summary=document.summary,
+        )
+
+    file_path = Path(document.storage_path)
+
+    if not file_path.exists():
+        raise HTTPException(
+            status_code=404,
+            detail="Document file not found.",
+        )
+
+    try:
+        document_text = extract_text(
+            str(file_path)
+        )
+    except Exception as ex:
+        raise HTTPException(
+            status_code=400,
+            detail=f"Unable to extract text: {ex}",
+        )
+
+    ai = AIService()
+
+    summary = ai.summarize_document(
+        document_text
+    )
+
+    document.summary = summary
+    document.summary_generated_at = datetime.now(UTC)
+
+    service.update_document(document)
+
+    return SummaryResponse(
+        summary=summary,
+    )
 
 @router.get("/stats")
 def document_statistics(

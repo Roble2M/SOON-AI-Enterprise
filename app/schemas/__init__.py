@@ -10,6 +10,13 @@ from app.schemas.response import (
     ApiError,
 )
 
+from app.schemas.user import (
+    UserCreate,
+    UserUpdate,
+    UserRead,
+    UserList,
+)
+
 __all__ = [
     "DocumentCreate",
     "DocumentRead",
@@ -17,4 +24,8 @@ __all__ = [
     "ApiResponse",
     "ApiListResponse",
     "ApiError",
+    "UserCreate",
+    "UserUpdate",
+    "UserRead",
+    "UserList",
 ]
