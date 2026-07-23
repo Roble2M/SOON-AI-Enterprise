@@ -1,0 +1,111 @@
+{% extends "layouts/base.html" %}
+
+{% block styles %}
+<link rel="stylesheet" href="/static/css/ai_workspace.css">
+{% endblock %}
+
+{% block content %}
+
+<div class="ai-layout">
+
+    <!-- Sidebar -->
+
+    <aside class="chat-sidebar">
+
+        <button class="btn btn-primary w-100 mb-3" id="new-chat-btn">
+            + New Chat
+        </button>
+
+        <input
+            type="text"
+            class="form-control mb-3"
+            placeholder="Search chats..."
+        >
+
+        <div class="chat-history">
+
+            <div class="chat-item active">
+                🤖 New Chat
+            </div>
+
+        </div>
+
+    </aside>
+
+    <!-- Main -->
+
+    <section class="chat-main">
+
+        <div class="chat-header">
+
+            <h4 class="mb-0">
+                SOON AI Enterprise
+            </h4>
+
+            <span class="badge bg-success">
+                Online
+            </span>
+
+        </div>
+
+        <div id="chat-window" class="chat-window">
+
+            <div class="assistant-message">
+
+                <div class="avatar">
+                    🤖
+                </div>
+
+                <div class="bubble">
+
+                    <strong>SOON AI</strong>
+
+                    <p class="mb-0">
+
+                        Hello Roble 👋
+
+                        <br>
+
+                        How can I help you today?
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="chat-input">
+
+            <button
+                class="btn btn-light"
+                title="Upload"
+            >
+                📎
+            </button>
+
+            <input
+                id="prompt"
+                class="form-control"
+                placeholder="Ask SOON AI anything..."
+            >
+
+            <button
+                id="send-btn"
+                class="btn btn-primary"
+            >
+                Send
+            </button>
+
+        </div>
+
+    </section>
+
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/ai_workspace.js"></script>
+{% endblock %}

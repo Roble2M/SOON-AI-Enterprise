@@ -1,0 +1,45 @@
+body{
+
+    margin:0;
+
+    font-family:'Poppins',sans-serif;
+
+    background:var(--soon-light);
+
+}
+
+.app-layout{
+
+    display:flex;
+
+    min-height:100vh;
+
+}
+
+.content-wrapper{
+
+    flex:1;
+
+    display:flex;
+
+    flex-direction:column;
+
+}
+
+.page-content{
+
+    flex:1;
+
+    padding:30px;
+
+}
+
+.footer{
+
+    background:#fff;
+
+    border-top:1px solid #ececec;
+
+    padding:15px 30px;
+
+}

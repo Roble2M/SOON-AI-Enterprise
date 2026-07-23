@@ -1,0 +1,134 @@
+{% extends "layouts/base.html" %}
+
+{% block content %}
+
+<h2 class="mb-4">
+    📊 Dashboard
+</h2>
+
+<div class="row g-4">
+
+    <div class="col-lg-3">
+        <div class="card">
+            <div class="card-body">
+                <h6>Total Documents</h6>
+                <h2>{{ document_count }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-3">
+        <div class="card">
+            <div class="card-body">
+                <h6>Users</h6>
+                <h2>{{ user_count }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-3">
+        <div class="card">
+            <div class="card-body">
+                <h6>AI Chats</h6>
+                <h2 id="ai-count">0</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-3">
+        <div class="card">
+            <div class="card-body">
+                <h6>Summaries</h6>
+                <h2 id="summary-count">0</h2>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div class="row mt-4">
+
+    <div class="col-lg-8">
+
+        <div class="card">
+
+            <div class="card-body">
+
+                <h5>Recent Documents</h5>
+
+                <table class="table table-hover">
+
+                    <thead>
+
+                    <tr>
+                        <th>Name</th>
+                        <th>Category</th>
+                        <th>Date</th>
+                    </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                {% for document in recent_documents %}
+
+                 <tr>
+
+                    <td>{{ document.original_name }}</td>
+
+                    <td>{{ document.category }}</td>
+
+                    <td>{{ document.created_at.strftime("%Y-%m-%d") }}</td>
+
+                </tr>
+
+                {% endfor %}
+
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-lg-4">
+
+    <div class="card h-100">
+
+        <div class="card-body">
+
+            <h5>Storage Usage</h5>
+
+            <div style="position:relative;height:300px;width:100%;">
+
+                <div id="storageChart"></div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+{% endblock %}
+
+{% block scripts %}
+
+
+<script>
+
+const chartLabels = {{ chart_labels | default([]) | tojson }};
+
+const chartValues = {{ chart_values | default([]) | tojson }};
+
+</script>
+
+<script src="/static/js/dashboard.js"></script>
+
+{% endblock %}

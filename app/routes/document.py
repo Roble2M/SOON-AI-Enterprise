@@ -19,6 +19,10 @@ from app.utils.file_validation import (
     validate_extension,
     validate_size,
 )
+from app.schemas.document_chat import (
+    QuestionRequest,
+    AnswerResponse,
+)
 
 router = APIRouter(
     prefix="/documents",
@@ -262,6 +266,54 @@ def summarize_document(
 
     return SummaryResponse(
         summary=summary,
+    )
+
+@router.post(
+    "/{document_id}/ask",
+    response_model=AnswerResponse,
+)
+def ask_document(
+    document_id: str,
+    request: QuestionRequest,
+    db=Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    repository = DocumentRepository(db)
+    service = DocumentService(repository)
+
+    document = service.get_document(document_id)
+
+    if document is None:
+        raise HTTPException(
+            status_code=404,
+            detail="Document not found.",
+        )
+
+    file_path = Path(document.storage_path)
+
+    if not file_path.exists():
+        raise HTTPException(
+            status_code=404,
+            detail="Document file not found.",
+        )
+
+    try:
+        document_text = extract_text(str(file_path))
+    except Exception as ex:
+        raise HTTPException(
+            status_code=400,
+            detail=f"Unable to extract text: {ex}",
+        )
+
+    ai = AIService()
+
+    answer = ai.ask_document(
+        document_text=document_text,
+        question=request.question,
+    )
+
+    return AnswerResponse(
+        answer=answer,
     )
 
 @router.get("/stats")

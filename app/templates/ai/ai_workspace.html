@@ -1,0 +1,44 @@
+{% extends "layouts/base.html" %}
+
+{% block styles %}
+<link rel="stylesheet" href="/static/css/ai.css">
+{% endblock %}
+
+{% block content %}
+
+<h2 class="mb-4">
+    🤖 AI Workspace
+</h2>
+
+<div class="card">
+
+    <div class="card-body">
+
+        <h5>Ask AI</h5>
+
+        <textarea
+            class="form-control"
+            rows="6"
+            placeholder="Ask AI about your document..."></textarea>
+
+        <div class="mt-3">
+
+            <button class="btn btn-primary">
+                Ask AI
+            </button>
+
+            <button class="btn btn-success">
+                Generate Summary
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/ai.js"></script>
+{% endblock %}

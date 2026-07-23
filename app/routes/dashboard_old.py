@@ -6,8 +6,8 @@ router = APIRouter()
 templates = Jinja2Templates(directory="templates")
 
 
-@router.get("/")
-async def dashboard(request: Request):
+@router.get("/dashboard-old")
+async def dashboard_old(request: Request):
     return templates.TemplateResponse(
         request=request,
         name="dashboard.html",
