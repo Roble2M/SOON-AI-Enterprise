@@ -1,50 +1,70 @@
-\# Development Roadmap
+\# SOON AI Enterprise Roadmap
 
 
 
-\## Phase 1
+\## Version
 
-Foundation ✅
-
-
-
-\## Phase 2
-
-Enterprise Dashboard 🚧
+Current: v2.7.0-alpha
 
 
 
-\## Phase 3
+\## Sprint 2 - AI Workspace
 
-Document Center
+\- \[x] Authentication
 
+\- \[x] Dashboard
 
+\- \[x] Document Management
 
-\## Phase 4
+\- \[x] OpenAI Integration
 
-AI Workspace
+\- \[x] Chat API
 
+\- \[ ] Chat History
 
+\- \[ ] Conversation Memory
 
-\## Phase 5
+\- \[ ] Rename Chat
 
-Knowledge Hub
+\- \[ ] Delete Chat
 
-
-
-\## Phase 6
-
-Analytics
-
-
-
-\## Phase 7
-
-Authentication
+\- \[ ] Search Chat
 
 
 
-\## Phase 8
+\## Sprint 3 - Document Intelligence
 
-Production
+\- \[ ] PDF Chat
+
+\- \[ ] DOCX Chat
+
+\- \[ ] Excel Analysis
+
+\- \[ ] PowerPoint Analysis
+
+\- \[ ] OCR
+
+
+
+\## Sprint 4 - Knowledge Base
+
+\- \[ ] Embeddings
+
+\- \[ ] ChromaDB
+
+\- \[ ] RAG Search
+
+\- \[ ] Source Citations
+
+
+
+\## Sprint 5 - Enterprise
+
+\- \[ ] Roles \& Permissions
+
+\- \[ ] Analytics
+
+\- \[ ] Audit Logs
+
+\- \[ ] AI Usage Dashboard
 

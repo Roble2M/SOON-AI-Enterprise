@@ -2,17 +2,47 @@
 
 
 
-\## v2.0.0-alpha
+\## v2.7.0-alpha
 
 
 
-\- Initial Enterprise Foundation
+Added
 
-\- FastAPI
 
-\- Jinja2
 
-\- Branding
+\- AI Workspace
 
-\- Dashboard Route
+\- Chat Sessions
+
+\- Chat Repository
+
+\- Chat Service
+
+\- Chat API
+
+\- GitHub Repository
+
+\- Version Tags
+
+
+
+Changed
+
+
+
+\- Dashboard UI
+
+\- Project Structure
+
+
+
+Fixed
+
+
+
+\- Chat routing
+
+\- OpenAI integration
+
+\- SQLAlchemy models
 

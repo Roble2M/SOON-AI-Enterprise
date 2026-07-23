@@ -2,61 +2,67 @@
 
 
 
-\## Backend
+Frontend
 
-\- FastAPI
-
-\- Jinja2
-
-\- Services
-
-\- Routes
-
-\- Models
-
-\- Schemas
-
-
-
-\## Frontend
+\- HTML
 
 \- Bootstrap 5
 
-\- Custom CSS
-
-\- Vanilla JavaScript
+\- JavaScript
 
 
 
-\## Project Structure
+Backend
+
+\- FastAPI
+
+\- SQLAlchemy
+
+\- Pydantic
 
 
 
-app/
+AI
 
-static/
-
-templates/
-
-knowledge/
-
-uploads/
-
-docs/
-
-tests/
+\- OpenAI GPT-5.5
 
 
 
-\## Principles
+Database
+
+\- SQLite (Development)
+
+\- PostgreSQL (Production)
 
 
 
-\- Modular Architecture
+Project Layers
 
-\- Single Responsibility
 
-\- Reusable Components
 
-\- Enterprise Standards
+Routes
+
+↓
+
+
+
+Services
+
+↓
+
+
+
+Repositories
+
+↓
+
+
+
+Models
+
+↓
+
+
+
+Database
 
