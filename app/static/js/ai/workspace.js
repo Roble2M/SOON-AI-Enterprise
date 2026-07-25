@@ -25,6 +25,7 @@ window.addEventListener(
 
         // Load sidebar
         await loadChats();
+
         bindChatActions();
         // New Chat button
         document

@@ -1,5 +1,6 @@
 // ========================================
-// SOON AI Messages
+// SOON AI Messages v3.0 Enterprise
+// 
 // ========================================
 
 import {
@@ -17,33 +18,23 @@ import {
 // ----------------------------------------
 
 function getChatWindow() {
-
     return document.getElementById("chat-window");
-
 }
 
 function getPromptInput() {
-
     return document.getElementById("prompt");
-
 }
 
 function getChatTitle() {
-
     return document.getElementById("chat-title");
+}
 
+function getSendButton() {
+    return document.getElementById("send-btn");
 }
 
 // ----------------------------------------
-// Chat Window
-// ----------------------------------------
-
-function getChatWindow() {
-    return document.getElementById("chat-window");
-}
-
-// ----------------------------------------
-// Scroll
+// Utilities
 // ----------------------------------------
 
 function scrollBottom() {
@@ -54,18 +45,11 @@ function scrollBottom() {
         return;
 
     chatWindow.scrollTo({
-
         top: chatWindow.scrollHeight,
-
         behavior: "smooth",
-
     });
 
 }
-
-// ----------------------------------------
-// Clear
-// ----------------------------------------
 
 function clearMessages() {
 
@@ -75,6 +59,21 @@ function clearMessages() {
         return;
 
     chatWindow.innerHTML = "";
+
+}
+
+function formatTime(dateString) {
+
+    if (!dateString)
+        return "";
+
+    return new Date(dateString).toLocaleTimeString([], {
+
+        hour: "2-digit",
+
+        minute: "2-digit",
+
+    });
 
 }
 
@@ -89,14 +88,7 @@ export async function loadConversation(chatId) {
     if (!chatWindow)
         return;
 
-    console.log("Loading conversation:", chatId);
-
     clearMessages();
-
-if (sendButton)
-    sendButton.disabled = false;
-
-input.focus();
 
     try {
 
@@ -104,33 +96,8 @@ input.focus();
 
         const title = getChatTitle();
 
-        if (title) {
-
+        if (title)
             title.textContent = chat.title;
-
-        }
-
-        if (!chat.messages || chat.messages.length === 0) {
-
-            chatWindow.innerHTML = `
-                <div class="welcome-screen">
-
-                    <div class="welcome-icon">
-                        🤖
-                    </div>
-
-                    <h2>New Conversation</h2>
-
-                    <p>
-                        Start chatting with SOON AI.
-                    </p>
-
-                </div>
-            `;
-
-            return;
-
-        }
 
         renderConversation(chat.messages);
 
@@ -139,18 +106,15 @@ input.focus();
     catch (err) {
 
         console.error(err);
-        
-if (sendButton)
-    sendButton.disabled = false;
-
-input.focus();
 
         chatWindow.innerHTML = `
+
             <div class="text-center text-danger mt-5">
 
                 Unable to load conversation.
 
             </div>
+
         `;
 
     }
@@ -172,19 +136,29 @@ export function renderConversation(messages) {
     if (!messages || messages.length === 0) {
 
         chatWindow.innerHTML = `
+
             <div class="welcome-screen">
 
                 <div class="welcome-icon">
+
                     🤖
+
                 </div>
 
-                <h2>New Conversation</h2>
+                <h2>
+
+                    New Conversation
+
+                </h2>
 
                 <p>
-                    Start chatting with SOON AI.
+
+                    Start chatting with SOON AI Enterprise.
+
                 </p>
 
             </div>
+
         `;
 
         return;
@@ -195,7 +169,7 @@ export function renderConversation(messages) {
 
     messages.forEach(msg => {
 
-        const element = createMessage(
+        const message = createMessage(
 
             msg.role,
 
@@ -205,7 +179,7 @@ export function renderConversation(messages) {
 
         );
 
-        fragment.appendChild(element);
+        fragment.appendChild(message);
 
     });
 
@@ -216,74 +190,120 @@ export function renderConversation(messages) {
 }
 
 // ----------------------------------------
+// Append Message
+// ----------------------------------------
+
+function appendMessage(role, content, time = "") {
+
+    const chatWindow = getChatWindow();
+
+    if (!chatWindow)
+        return;
+
+    const message = createMessage(
+
+        role,
+
+        content,
+
+        time
+
+    );
+
+    chatWindow.appendChild(message);
+
+    scrollBottom();
+
+}
+
+// ----------------------------------------
+// Typing Indicator
+// ----------------------------------------
+
+let typingElement = null;
+
+function showTyping() {
+
+    const chatWindow = getChatWindow();
+
+    if (!chatWindow)
+        return;
+
+    typingElement = createTypingIndicator();
+
+    chatWindow.appendChild(typingElement);
+
+    scrollBottom();
+
+}
+
+function hideTyping() {
+
+    if (typingElement) {
+
+        typingElement.remove();
+
+        typingElement = null;
+
+    }
+
+}
+// ----------------------------------------
 // Send Message
 // ----------------------------------------
 
 export async function sendCurrentMessage(chatId) {
 
     const input = getPromptInput();
+    const sendButton = getSendButton();
 
-const sendButton = document.getElementById("send-btn");
-
-if (sendButton)
-    sendButton.disabled = true;
-
-    if (!input) return;
+    if (!input || !sendButton)
+        return;
 
     const prompt = input.value.trim();
 
     if (!prompt) {
 
-    input.focus();
+        input.focus();
 
-    return;
+        return;
 
-}
+    }
 
+    // Disable send button
+    sendButton.disabled = true;
+
+    // Clear input
     input.value = "";
-
     input.style.height = "52px";
 
-    const chatWindow = getChatWindow();
-
-    if (!chatWindow) return;
-
     // Show user message immediately
+    appendMessage(
 
-    chatWindow.appendChild(
+        "user",
 
-        createMessage(
-            "user",
-            prompt,
-            new Date().toLocaleTimeString([], {
-                hour: "2-digit",
-                minute: "2-digit",
-            })
-        )
+        prompt,
+
+        formatTime(new Date())
 
     );
 
-    scrollBottom();
-
-    // Show typing indicator
-
-    const typing = createTypingIndicator();
-
-    chatWindow.appendChild(typing);
-
-    scrollBottom();
+    // Show typing animation
+    showTyping();
 
     try {
 
         await sendMessage(
+
             chatId,
+
             prompt
+
         );
 
-        typing.remove();
+        hideTyping();
 
-        // Reload full conversation
-
+        // Reload latest conversation from server
         await loadConversation(chatId);
 
     }
@@ -292,16 +312,23 @@ if (sendButton)
 
         console.error(err);
 
-        typing.remove();
+        hideTyping();
 
-        chatWindow.appendChild(
+        appendMessage(
 
-            createMessage(
-                "assistant",
-                "❌ Unable to contact SOON AI."
-            )
+            "assistant",
+
+            "❌ Unable to contact SOON AI."
 
         );
+
+    }
+
+    finally {
+
+        sendButton.disabled = false;
+
+        input.focus();
 
         scrollBottom();
 
