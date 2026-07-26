@@ -1,0 +1,229 @@
+{% extends "layout/base.html" %}
+
+{% block title %}
+Documents
+{% endblock %}
+
+{% block extra_css %}
+<link
+    rel="stylesheet"
+    href="/static/css/documents.css"
+/>
+{% endblock %}
+
+{% block content %}
+
+<div class="documents-page">
+
+    <!-- Header -->
+
+    <div class="documents-header">
+
+        <div>
+
+            <h1 class="page-title">
+                📁 Documents
+            </h1>
+
+            <p class="page-subtitle">
+                Upload, organize and analyze your documents.
+            </p>
+
+        </div>
+
+        <button
+            id="upload-btn"
+            class="btn btn-primary"
+        >
+            <i class="bi bi-upload"></i>
+
+            Upload Files
+
+        </button>
+
+    </div>
+
+    <!-- Stats -->
+
+    <div class="documents-stats">
+
+        <div class="stat-card">
+
+            <span class="stat-label">
+                Total Documents
+            </span>
+
+            <h2 id="document-count">
+                0
+            </h2>
+
+        </div>
+
+        <div class="stat-card">
+
+            <span class="stat-label">
+                Storage Used
+            </span>
+
+            <h2 id="storage-used">
+                0 MB
+            </h2>
+
+        </div>
+
+        <div class="stat-card">
+
+            <span class="stat-label">
+                AI Ready
+            </span>
+
+            <h2>
+                ✓
+            </h2>
+
+        </div>
+
+    </div>
+
+    <!-- Upload Area -->
+
+    <div
+        id="upload-zone"
+        class="upload-zone"
+    >
+
+        <div class="upload-icon">
+            📂
+        </div>
+
+        <h3>
+            Drag & Drop Files Here
+        </h3>
+
+        <p>
+            or click the button below to browse your computer
+        </p>
+
+        <button
+            id="browse-btn"
+            class="btn btn-outline-primary"
+        >
+            Browse Files
+        </button>
+
+        <input
+            id="file-input"
+            type="file"
+            hidden
+            multiple
+        />
+
+        <div
+            id="upload-progress"
+            class="upload-progress d-none"
+        >
+
+            <div class="progress">
+
+                <div
+                    id="upload-bar"
+                    class="progress-bar progress-bar-striped progress-bar-animated"
+                    style="width:0%;"
+                >
+                    0%
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Documents List -->
+
+    <div class="documents-card">
+
+        <div class="card-header">
+
+            <h4>
+                Recent Documents
+            </h4>
+
+            <input
+                id="search-documents"
+                type="text"
+                class="form-control"
+                placeholder="Search documents..."
+            />
+
+        </div>
+
+        <div class="table-responsive">
+
+            <table class="table align-middle">
+
+                <thead>
+
+                    <tr>
+
+                        <th>Name</th>
+
+                        <th>Type</th>
+
+                        <th>Size</th>
+
+                        <th>Status</th>
+
+                        <th>Date</th>
+
+                        <th width="180">
+                            Actions
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody id="documents-table">
+
+                    <tr>
+
+                        <td colspan="6">
+
+                            <div class="empty-state">
+
+                                <div class="empty-icon">
+
+                                    📄
+
+                                </div>
+
+                                <h5>
+
+                                    No documents found
+
+                                </h5>
+
+                                <p>
+
+                                    Upload your first document to begin using SOON AI.
+
+                                </p>
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
