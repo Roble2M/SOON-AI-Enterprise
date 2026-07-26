@@ -27,7 +27,7 @@ data/*.db
 # Uploads
 # ==========================
 
-uploads/
+app/static/uploads/
 
 # ==========================
 # Logs
