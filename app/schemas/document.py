@@ -1,39 +1,59 @@
 from datetime import datetime
+from typing import Optional
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel
+from pydantic import ConfigDict
 
 
-class DocumentCreate(BaseModel):
+# ----------------------------------------
+# Base
+# ----------------------------------------
+
+class DocumentBase(BaseModel):
+
     filename: str
     original_name: str
-    storage_path: str
-    category: str = "general"
     file_type: str
-    mime_type: str
     file_size: int
-    checksum: str
-    uploaded_by: str
+    storage_path: str
 
 
-class DocumentRead(BaseModel):
-    id: str
-    filename: str
-    original_name: str
-    storage_path: str
-    category: str
-    file_type: str
-    mime_type: str
-    file_size: int
-    checksum: str
-    uploaded_by: str
+# ----------------------------------------
+# Create
+# ----------------------------------------
+
+class DocumentCreate(DocumentBase):
+
+    pass
+
+
+# ----------------------------------------
+# Update
+# ----------------------------------------
+
+class DocumentUpdate(BaseModel):
+
+    status: Optional[str] = None
+
+    model_config = ConfigDict(
+        from_attributes=True
+    )
+
+
+# ----------------------------------------
+# Response
+# ----------------------------------------
+
+class DocumentResponse(DocumentBase):
+
+    id: int
+
+    status: str
 
     created_at: datetime
+
     updated_at: datetime
 
-    model_config = ConfigDict(from_attributes=True)
-
-
-class DocumentList(BaseModel):
-    success: bool
-    count: int
-    data: list[DocumentRead]
+    model_config = ConfigDict(
+        from_attributes=True
+    )

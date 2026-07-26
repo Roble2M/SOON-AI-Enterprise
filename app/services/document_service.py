@@ -1,55 +1,112 @@
+from pathlib import Path
+from uuid import uuid4
+
+from fastapi import UploadFile
+from sqlalchemy.orm import Session
+
+from app.models.document import Document
 from app.repositories.document_repository import DocumentRepository
 
 
 class DocumentService:
 
-    def __init__(self, repository: DocumentRepository):
-        self.repository = repository
+    def __init__(self, db: Session):
 
-    def list_documents(self):
-        return self.repository.list()
+        self.db = db
+        self.repo = DocumentRepository(db)
 
-    def get_document(self, document_id: str):
-        return self.repository.get_by_id(document_id)
-
-    def count_documents(self):
-        return self.repository.count()
-
-    def create_document(self, **kwargs):
-        return self.repository.create(**kwargs)
-
-    def delete_document(self, document_id: str):
-        document = self.repository.get_by_id(document_id)
-
-    def update_document(self, document):
-        return self.repository.update(document)
-
-        if document is None:
-            return False
-
-        self.repository.delete(document)
-        return True
-
-    def search_documents(
-        self,
-        search: str = "",
-        page: int = 1,
-        page_size: int = 20,
-    ):
-        skip = (page - 1) * page_size
-
-        return self.repository.search(
-            search=search,
-            skip=skip,
-            limit=page_size,
+        self.upload_dir = Path(
+            "app/static/uploads/documents"
         )
 
-    def dashboard_stats(self):
-        return {
-            "total_documents": self.repository.count(),
-            "total_storage": self.repository.total_storage(),
-            "categories": self.repository.total_categories(),
-            "recent_uploads": len(
-                self.repository.recent_uploads()
-            ),
-        }
+        self.upload_dir.mkdir(
+            parents=True,
+            exist_ok=True,
+        )
+
+    # ----------------------------------------
+    # Upload
+    # ----------------------------------------
+
+    async def upload(
+        self,
+        file: UploadFile,
+    ):
+
+        extension = Path(
+            file.filename
+        ).suffix.lower()
+
+        filename = (
+            f"{uuid4().hex}{extension}"
+        )
+
+        storage_path = (
+            self.upload_dir / filename
+        )
+
+        content = await file.read()
+
+        storage_path.write_bytes(content)
+
+        document = Document(
+
+            filename=filename,
+
+            original_name=file.filename,
+
+            file_type=extension.replace(".", ""),
+
+            file_size=len(content),
+
+            storage_path=str(storage_path),
+
+            status="uploaded",
+
+        )
+
+        return self.repo.create(document)
+
+    # ----------------------------------------
+    # List
+    # ----------------------------------------
+
+    def list_documents(self):
+
+        return self.repo.get_all()
+
+    # ----------------------------------------
+    # Get
+    # ----------------------------------------
+
+    def get_document(
+        self,
+        document_id: int,
+    ):
+
+        return self.repo.get(document_id)
+
+    # ----------------------------------------
+    # Delete
+    # ----------------------------------------
+
+    def delete_document(
+        self,
+        document_id: int,
+    ):
+
+        document = self.repo.get(document_id)
+
+        if not document:
+
+            return None
+
+        path = Path(
+            document.storage_path
+        )
+
+        if path.exists():
+
+            path.unlink()
+
+        return self.repo.delete(document_id)

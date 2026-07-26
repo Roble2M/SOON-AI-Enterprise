@@ -12,40 +12,26 @@ templates = Jinja2Templates(directory="app/templates")
 @router.get("/", response_class=HTMLResponse)
 def dashboard(request: Request):
 
-    data = dashboard_service.get_dashboard_data()
+    try:
+        data = dashboard_service.get_dashboard_data()
 
-    context = {
-        "request": request,
-        **data,
-    }
+        context = {
+            "request": request,
+            **data,
+        }
 
-    # Debug (ku-meel-gaar)
-    print(context.keys())
+        return templates.TemplateResponse(
+            request=request,
+            name="dashboard/index.html",
+            context=context,
+        )
 
-    return templates.TemplateResponse(
-        request=request,
-        name="dashboard/index.html",
-        context=context,
-    )
+    except Exception as e:
+        import traceback
 
-@router.get("/", response_class=HTMLResponse)
-def dashboard(request: Request):
+        traceback.print_exc()
 
-    data = dashboard_service.get_dashboard_data()
-
-    print("===== DASHBOARD DATA =====")
-    print(data)
-
-    context = {
-        "request": request,
-        **data,
-    }
-
-    print("===== CONTEXT KEYS =====")
-    print(context.keys())
-
-    return templates.TemplateResponse(
-        request=request,
-        name="dashboard/index.html",
-        context=context,
-    )
+        return HTMLResponse(
+            f"<h2>Dashboard Error</h2><pre>{e}</pre>",
+            status_code=500,
+        )

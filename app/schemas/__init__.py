@@ -1,7 +1,7 @@
 from app.schemas.document import (
     DocumentCreate,
-    DocumentRead,
-    DocumentList,
+    DocumentUpdate,
+    DocumentResponse,
 )
 
 from app.schemas.response import (
@@ -19,8 +19,8 @@ from app.schemas.user import (
 
 __all__ = [
     "DocumentCreate",
-    "DocumentRead",
-    "DocumentList",
+    "DocumentUpdate",
+    "DocumentResponse",
     "ApiResponse",
     "ApiListResponse",
     "ApiError",

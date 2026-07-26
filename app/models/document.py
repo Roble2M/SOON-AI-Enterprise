@@ -1,43 +1,61 @@
 from datetime import datetime
 
-from sqlalchemy import DateTime, ForeignKey, Integer, String, Text
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy import Column
+from sqlalchemy import DateTime
+from sqlalchemy import Integer
+from sqlalchemy import String
+from sqlalchemy import BigInteger
 
-from app.models.base_model import BaseModel
+from app.database.base import Base
 
 
-class Document(BaseModel):
+class Document(Base):
+
     __tablename__ = "documents"
 
-    filename: Mapped[str] = mapped_column(String(255))
-
-    original_name: Mapped[str] = mapped_column(String(255))
-
-    storage_path: Mapped[str] = mapped_column(String(500))
-
-    category: Mapped[str] = mapped_column(
-        String(100),
-        default="general",
+    id = Column(
+        Integer,
+        primary_key=True,
+        index=True
     )
 
-    file_type: Mapped[str] = mapped_column(String(50))
-
-    mime_type: Mapped[str] = mapped_column(String(100))
-
-    file_size: Mapped[int] = mapped_column(Integer)
-
-    checksum: Mapped[str] = mapped_column(String(64))
-
-    uploaded_by: Mapped[str] = mapped_column(
-        ForeignKey("users.id")
+    filename = Column(
+        String(255),
+        nullable=False
     )
 
-    summary: Mapped[str | None] = mapped_column(
-        Text,
-        nullable=True,
+    original_name = Column(
+        String(255),
+        nullable=False
     )
 
-    summary_generated_at: Mapped[datetime | None] = mapped_column(
-        DateTime(timezone=True),
-        nullable=True,
+    file_type = Column(
+        String(50),
+        nullable=False
+    )
+
+    file_size = Column(
+        BigInteger,
+        nullable=False
+    )
+
+    storage_path = Column(
+        String(500),
+        nullable=False
+    )
+
+    status = Column(
+        String(50),
+        default="uploaded"
+    )
+
+    created_at = Column(
+        DateTime,
+        default=datetime.utcnow
+    )
+
+    updated_at = Column(
+        DateTime,
+        default=datetime.utcnow,
+        onupdate=datetime.utcnow
     )
