@@ -1,0 +1,102 @@
+/* ==========================================
+   SOON AI Enterprise
+   Design System v1.0
+========================================== */
+
+/* 1. Brand Colors */
+
+:root{
+
+    /* Brand */
+
+    --soon-blue:#0057B8;
+    --soon-red:#E31E3A;
+
+    /* Background */
+
+    --bg:#0F172A;
+    --surface:#1E293B;
+    --card:#111827;
+
+    /* Text */
+
+    --text:#F8FAFC;
+    --muted:#94A3B8;
+
+    /* Border */
+
+    --border:#334155;
+
+    /* Success */
+
+    --success:#22C55E;
+
+    /* Warning */
+
+    --warning:#F59E0B;
+
+    /* Danger */
+
+    --danger:#EF4444;
+
+    /* Info */
+
+    --info:#38BDF8;
+
+}
+
+/* 2. Typography */
+
+--font-heading:'Poppins',sans-serif;
+
+--font-body:'Inter',sans-serif;
+
+/* 3. Spacing */
+
+
+
+/* 4. Border Radius */
+
+--radius-sm:8px;
+
+--radius-md:12px;
+
+--radius-lg:16px;
+
+--radius-xl:20px;
+
+/* 5. Shadows */
+
+--shadow-sm:
+
+0 1px 3px rgba(0,0,0,.15);
+
+--shadow-md:
+
+0 10px 30px rgba(0,0,0,.20);
+
+--shadow-lg:
+
+0 20px 40px rgba(0,0,0,.30);
+
+/* 6. Layout */
+
+/* 7. Cards */
+
+/* 8. Buttons */
+
+/* 9. Forms */
+
+/* 10. Tables */
+
+/* 11. Badges */
+
+/* 12. Alerts */
+
+/* 13. Modals */
+
+/* 14. Charts */
+
+/* 15. Utilities */
+
+/* 16. Responsive */

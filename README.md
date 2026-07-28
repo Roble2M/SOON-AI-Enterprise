@@ -1,82 +1,38 @@
 SOON AI Enterprise
 
-==================
 
 
-
-AI-powered Enterprise Document Management System
+Overview
 
 
 
 Features
 
-\---------
-
-✔ Authentication
-
-✔ Document Upload
-
-✔ AI Summary
-
-✔ AI Chat
-
-✔ Search
-
-✔ Dashboard
 
 
-
-Architecture
-
-\------------
-
-Browser
-
-&#x20;   │
-
-FastAPI
-
-&#x20;   │
-
-Services
-
-&#x20;   │
-
-Repositories
-
-&#x20;   │
-
-SQLite / PostgreSQL
-
-
-
-AI
-
-\--
-
-OpenAI GPT-5.5
+Technology Stack
 
 
 
 Installation
 
-\------------
 
-git clone
 
-pip install
+Configuration
 
-python run.py
+
+
+Run Application
+
+
+
+Project Structure
 
 
 
 Roadmap
 
-\--------
 
-v2.6.1-alpha
 
-v2.7.0-alpha
-
-v3.0.0-beta
+License
 

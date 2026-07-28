@@ -111,3 +111,24 @@ export async function deleteDocument(id) {
     return await response.json();
 
 }
+
+// ----------------------------------------
+// Download Document
+// ----------------------------------------
+
+
+export async function downloadDocument(id) {
+
+    const response = await fetch(
+        `/api/documents/${id}`
+    );
+
+    if (!response.ok) {
+        throw new Error("Unable to download document.");
+    }
+
+    const document = await response.json();
+
+    window.open(document.file_url, "_blank");
+
+}

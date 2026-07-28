@@ -2,49 +2,8 @@
 
 {% block content %}
 
-<h2 class="mb-4">
-    📊 Dashboard
-</h2>
-
-<div class="row g-4">
-
-    <div class="col-lg-3">
-        <div class="card">
-            <div class="card-body">
-                <h6>Total Documents</h6>
-                <h2>{{ document_count }}</h2>
-            </div>
-        </div>
-    </div>
-
-    <div class="col-lg-3">
-        <div class="card">
-            <div class="card-body">
-                <h6>Users</h6>
-                <h2>{{ user_count }}</h2>
-            </div>
-        </div>
-    </div>
-
-    <div class="col-lg-3">
-        <div class="card">
-            <div class="card-body">
-                <h6>AI Chats</h6>
-                <h2 id="ai-count">0</h2>
-            </div>
-        </div>
-    </div>
-
-    <div class="col-lg-3">
-        <div class="card">
-            <div class="card-body">
-                <h6>Summaries</h6>
-                <h2 id="summary-count">0</h2>
-            </div>
-        </div>
-    </div>
-
-</div>
+{% include "partials/dashboard/dashboard_header.html" %}
+{% include "partials/dashboard/dashboard_kpis.html" %}
 
 <div class="row mt-4">
 

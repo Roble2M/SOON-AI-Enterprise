@@ -4,11 +4,9 @@
 Documents
 {% endblock %}
 
-{% block extra_css %}
-<link
-    rel="stylesheet"
-    href="/static/css/documents.css"
-/>
+{% block styles %}
+<link rel="stylesheet"
+      href="/static/css/documents.css">
 {% endblock %}
 
 {% block content %}
@@ -45,46 +43,51 @@ Documents
 
     <!-- Stats -->
 
-    <div class="documents-stats">
+   <div class="kpi-card">
 
-        <div class="stat-card">
+    <div class="kpi-header">
 
-            <span class="stat-label">
-                Total Documents
-            </span>
+        <div class="kpi-icon blue">
 
-            <h2 id="document-count">
-                0
-            </h2>
+            <i class="bi bi-folder2-open"></i>
 
         </div>
 
-        <div class="stat-card">
+        <span class="kpi-badge positive">
 
-            <span class="stat-label">
-                Storage Used
-            </span>
+            +5
 
-            <h2 id="storage-used">
-                0 MB
-            </h2>
-
-        </div>
-
-        <div class="stat-card">
-
-            <span class="stat-label">
-                AI Ready
-            </span>
-
-            <h2>
-                ✓
-            </h2>
-
-        </div>
+        </span>
 
     </div>
 
+    <div class="kpi-title">
+
+        Total Documents
+
+    </div>
+
+    <div class="kpi-value">
+
+        {{ stats.total_documents }}
+
+    </div>
+
+    <div class="kpi-description">
+
+        Documents uploaded this week
+
+    </div>
+
+    <div class="kpi-trend">
+
+        <i class="bi bi-arrow-up"></i>
+
+        +55% vs last week
+
+    </div>
+
+</div>
     <!-- Upload Area -->
 
     <div
@@ -225,5 +228,12 @@ Documents
     </div>
 
 </div>
+
+{% include "partials/preview_modal.html" %}
+
+{% block scripts %}
+<script type="module"
+        src="/static/js/documents/page.js">
+</script>
 
 {% endblock %}

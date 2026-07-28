@@ -1,0 +1,134 @@
+<aside class="sidebar">
+
+    <div>
+
+        <!-- Brand -->
+
+        <div class="sidebar-brand">
+
+            <img
+                src="/static/images/soon-logo-icon.png"
+                alt="SOON Logo">
+
+            <div>
+
+                <h4>SOON AI</h4>
+
+                <span>Enterprise</span>
+
+            </div>
+
+        </div>
+
+        <!-- Main -->
+
+        <div class="sidebar-section">
+
+            <div class="sidebar-title">
+                MAIN
+            </div>
+
+            <a href="/"
+               class="sidebar-link {% if request.url.path == '/' %}active{% endif %}">
+
+                <i class="bi bi-speedometer2"></i>
+
+                Dashboard
+
+            </a>
+
+            <a href="/documents"
+               class="sidebar-link {% if request.url.path.startswith('/documents') %}active{% endif %}">
+
+                <i class="bi bi-folder2-open"></i>
+
+                Documents
+
+            </a>
+
+            <a href="/ai"
+               class="sidebar-link {% if request.url.path.startswith('/ai') %}active{% endif %}">
+
+                <i class="bi bi-robot"></i>
+
+                AI Workspace
+
+            </a>
+
+        </div>
+
+        <!-- Operations -->
+
+        <div class="sidebar-section">
+
+            <div class="sidebar-title">
+                OPERATIONS
+            </div>
+
+            <a href="/network"
+               class="sidebar-link">
+
+                <i class="bi bi-diagram-3"></i>
+
+                Network
+
+            </a>
+
+            <a href="/reports"
+               class="sidebar-link">
+
+                <i class="bi bi-bar-chart"></i>
+
+                Reports
+
+            </a>
+
+        </div>
+
+        <!-- Administration -->
+
+        <div class="sidebar-section">
+
+            <div class="sidebar-title">
+                ADMINISTRATION
+            </div>
+
+            <a href="/users"
+               class="sidebar-link">
+
+                <i class="bi bi-people"></i>
+
+                Users
+
+            </a>
+
+            <a href="/settings"
+               class="sidebar-link">
+
+                <i class="bi bi-gear"></i>
+
+                Settings
+
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+
+    <div class="sidebar-footer">
+
+        <div>
+
+            <span class="status-dot"></span>
+
+            System Healthy
+
+        </div>
+
+        <small>v0.4.3</small>
+
+    </div>
+
+</aside>

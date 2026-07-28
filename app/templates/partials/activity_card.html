@@ -1,0 +1,47 @@
+<div class="enterprise-card">
+
+    <div class="enterprise-card-header">
+
+        <div>
+
+            <h5>Recent Activity</h5>
+
+            <small>Latest system events</small>
+
+        </div>
+
+    </div>
+
+    <div class="activity-list">
+
+        {% for activity in activities %}
+
+        <div class="activity-item">
+
+            <div class="activity-icon {{ activity.color }}">
+                <i class="bi bi-{{ activity.icon }}"></i>
+            </div>
+
+            <div class="activity-content">
+
+                <div class="activity-title">
+
+                    {{ activity.title }}
+
+                </div>
+
+                <div class="activity-time">
+
+                    {{ activity.time }}
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>

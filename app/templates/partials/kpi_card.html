@@ -1,0 +1,45 @@
+<div class="kpi-card">
+
+    <div class="kpi-header">
+
+        <div class="kpi-icon {{ color }}">
+
+            <i class="bi bi-{{ icon }}"></i>
+
+        </div>
+
+        {% if trend %}
+
+        <span class="kpi-badge">
+
+            {{ trend }}
+
+        </span>
+
+        {% endif %}
+
+    </div>
+
+    <div class="kpi-title">
+
+        {{ title }}
+
+    </div>
+
+    <div class="kpi-value">
+
+        {{ value }}
+
+    </div>
+
+    {% if description %}
+
+    <div class="kpi-description">
+
+        {{ description }}
+
+    </div>
+
+    {% endif %}
+
+</div>

@@ -3,7 +3,7 @@ from typing import Optional
 
 from pydantic import BaseModel
 from pydantic import ConfigDict
-
+from pydantic import computed_field
 
 # ----------------------------------------
 # Base
@@ -47,12 +47,20 @@ class DocumentUpdate(BaseModel):
 class DocumentResponse(DocumentBase):
 
     id: int
-
     status: str
-
     created_at: datetime
-
     updated_at: datetime
+
+    @computed_field
+    @property
+    def file_url(self) -> str:
+        return self.storage_path.replace(
+            "app\\static",
+            "/static"
+        ).replace(
+            "\\",
+            "/"
+        )
 
     model_config = ConfigDict(
         from_attributes=True

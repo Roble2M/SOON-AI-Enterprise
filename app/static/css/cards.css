@@ -1,0 +1,243 @@
+/* ==========================================
+   SOON AI Enterprise
+   KPI Cards
+========================================== */
+
+.kpi-card{
+
+    background:#ffffff;
+
+    border-radius:18px;
+
+    padding:24px;
+
+    box-shadow:0 8px 20px rgba(15,23,42,.08);
+
+    transition:.25s ease;
+
+    min-height:220px;
+
+    height:100%;
+
+    
+}
+
+.kpi-card:hover{
+
+    transform:translateY(-4px);
+
+    box-shadow:0 20px 40px rgba(15,23,42,.12);
+
+}
+
+.kpi-header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+}
+
+.kpi-icon{
+
+    width:54px;
+
+    height:54px;
+
+    border-radius:14px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    color:white;
+
+    font-size:22px;
+
+}
+
+.blue{
+
+    background:#0057B8;
+
+}
+
+.green{
+
+    background:#16A34A;
+
+}
+
+.orange{
+
+    background:#F59E0B;
+
+}
+
+.purple{
+
+    background:#7C3AED;
+
+}
+
+.kpi-badge{
+
+    background:#DCFCE7;
+
+    color:#15803D;
+
+    border-radius:999px;
+
+    padding:4px 10px;
+
+    font-size:12px;
+
+    font-weight:700;
+
+}
+
+.kpi-title{
+
+    margin-top:18px;
+
+    color:#64748B;
+
+    font-size:14px;
+
+}
+
+.kpi-value{
+
+    margin-top:8px;
+
+    font-size:40px;
+
+    font-weight:700;
+
+    color:#0F172A;
+
+}
+
+.kpi-description{
+
+    margin-top:8px;
+
+    color:#94A3B8;
+
+    font-size:14px;
+
+}
+
+.enterprise-card{
+
+    background:#fff;
+
+    border-radius:18px;
+
+    padding:24px;
+
+    box-shadow:0 8px 24px rgba(15,23,42,.08);
+
+    height:100%;
+
+}
+
+.enterprise-card-header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:20px;
+
+}
+
+.enterprise-card-header h5{
+
+    margin:0;
+
+    font-weight:700;
+
+}
+
+.enterprise-card-header small{
+
+    color:#94A3B8;
+
+}
+
+.enterprise-card-body{
+
+    min-height:320px;
+
+}
+
+.activity-list{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:18px;
+
+}
+
+.activity-item{
+
+    display:flex;
+
+    align-items:flex-start;
+
+    gap:15px;
+
+}
+
+.activity-icon{
+
+    width:42px;
+
+    height:42px;
+
+    border-radius:12px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    color:#fff;
+
+    flex-shrink:0;
+
+}
+
+.activity-icon.blue{background:#2563EB;}
+.activity-icon.green{background:#16A34A;}
+.activity-icon.orange{background:#F59E0B;}
+.activity-icon.red{background:#DC2626;}
+.activity-icon.purple{background:#7C3AED;}
+
+.activity-title{
+
+    font-weight:600;
+
+    color:#0F172A;
+
+}
+
+.activity-time{
+
+    color:#94A3B8;
+
+    font-size:13px;
+
+    margin-top:3px;
+
+}

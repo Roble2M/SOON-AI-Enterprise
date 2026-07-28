@@ -13,12 +13,23 @@ from app.routes.auth import router as auth_router
 from app.routes.user import router as user_router
 from app.routes.ai import router as ai_router
 from app.routes.ai_api import router as ai_api_router
+from app.core.logging import get_logger
+from app.core.exceptions import register_exception_handlers
 
+logger = get_logger(__name__)
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+
+    logger.info("Starting SOON AI Enterprise")
+
     init_db()
+
+    logger.info("Database initialized")
+
     yield
+
+    logger.info("Stopping SOON AI Enterprise")
 
 
 app = FastAPI(
@@ -26,6 +37,8 @@ app = FastAPI(
     version=settings.APP_VERSION,
     lifespan=lifespan,
 )
+
+register_exception_handlers(app)
 
 app.mount(
     "/static",

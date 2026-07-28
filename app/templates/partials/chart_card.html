@@ -1,0 +1,23 @@
+<div class="enterprise-card">
+
+    <div class="enterprise-card-header">
+
+        <div>
+
+            <h5>{{ title }}</h5>
+
+            {% if subtitle %}
+            <small>{{ subtitle }}</small>
+            {% endif %}
+
+        </div>
+
+    </div>
+
+    <div class="enterprise-card-body">
+
+        {{ caller() }}
+
+    </div>
+
+</div>

@@ -56,6 +56,20 @@ class Document(Base):
 
     updated_at = Column(
         DateTime,
-        default=datetime.utcnow,
+        default=datetime.utcnow,ai_status = Column(
+    String(50),
+    default="pending"
+)
+
+ai_summary = Column(
+    String,
+    nullable=True
+)
+
+ai_model = Column(
+    String(100),
+    nullable=True
+)
         onupdate=datetime.utcnow
     )
+

@@ -46,3 +46,37 @@ Fixed
 
 \- SQLAlchemy models
 
+
+
+\# v0.4.3
+
+
+
+\## Added
+
+\- Document Details
+
+\- Metadata Panel
+
+\- Preview Engine
+
+\- Download Action
+
+
+
+\## Improved
+
+\- Upload workflow
+
+\- Git workflow
+
+\- Logging
+
+
+
+\## Fixed
+
+\- Dashboard database issues
+
+\- Static file handling
+
