@@ -1,39 +1,81 @@
+# =====================================================
+# SOON AI Enterprise
+# .gitignore
+# =====================================================
+
 # ==========================
 # Python
 # ==========================
 
 __pycache__/
 *.py[cod]
+*$py.class
 
 # ==========================
 # Virtual Environment
 # ==========================
 
 .venv/
+venv/
+env/
 
 # ==========================
 # Environment Variables
 # ==========================
 
 .env
+.env.*
+!.env.example
 
 # ==========================
 # Database
 # ==========================
 
+*.db
+*.sqlite
+*.sqlite3
 data/*.db
 
 # ==========================
 # Uploads
 # ==========================
 
+# Application uploads
 app/static/uploads/
+
+# Local uploads
+uploads/documents/*
+!uploads/.gitkeep
 
 # ==========================
 # Logs
 # ==========================
 
 logs/
+*.log
+
+# ==========================
+# Cache
+# ==========================
+
+.pytest_cache/
+.mypy_cache/
+.cache/
+
+# ==========================
+# Coverage
+# ==========================
+
+.coverage
+htmlcov/
+
+# ==========================
+# Build
+# ==========================
+
+build/
+dist/
+*.egg-info/
 
 # ==========================
 # IDE
@@ -48,3 +90,50 @@ logs/
 
 .DS_Store
 Thumbs.db
+desktop.ini
+
+# ==========================
+# Jupyter
+# ==========================
+
+.ipynb_checkpoints/
+
+# ==========================
+# Temporary Files
+# ==========================
+
+*.tmp
+*.bak
+*.swp
+*.swo
+
+# ==========================
+# Node (Future Frontend)
+# ==========================
+
+node_modules/
+
+# ==========================
+# AI Models / Vector Databases (Future)
+# ==========================
+
+models/
+vector_store/
+chroma_db/
+faiss_index/
+
+# ==========================
+# Generated Reports
+# ==========================
+
+exports/
+reports/generated/
+
+# ==========================
+# Secrets / Certificates
+# ==========================
+
+*.pem
+*.key
+*.crt
+*.pfx

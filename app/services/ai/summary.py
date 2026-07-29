@@ -7,7 +7,6 @@ class SummaryService:
     def summarize(self, document_text: str) -> dict:
 
         try:
-
             prompt = executive_summary_prompt()
 
             response = client.responses.create(
@@ -31,8 +30,10 @@ class SummaryService:
             }
 
         except Exception as e:
-
             return {
                 "success": False,
                 "error": str(e),
             }
+
+
+summary_service = SummaryService()

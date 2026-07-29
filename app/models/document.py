@@ -1,10 +1,10 @@
 from datetime import datetime
 
+from sqlalchemy import BigInteger
 from sqlalchemy import Column
 from sqlalchemy import DateTime
 from sqlalchemy import Integer
 from sqlalchemy import String
-from sqlalchemy import BigInteger
 
 from app.database.base import Base
 
@@ -49,6 +49,25 @@ class Document(Base):
         default="uploaded"
     )
 
+    # ---------- AI Fields ----------
+
+    ai_status = Column(
+        String(50),
+        default="pending"
+    )
+
+    ai_summary = Column(
+        String,
+        nullable=True
+    )
+
+    ai_model = Column(
+        String(100),
+        nullable=True
+    )
+
+    # ---------- Dates ----------
+
     created_at = Column(
         DateTime,
         default=datetime.utcnow
@@ -56,20 +75,6 @@ class Document(Base):
 
     updated_at = Column(
         DateTime,
-        default=datetime.utcnow,ai_status = Column(
-    String(50),
-    default="pending"
-)
-
-ai_summary = Column(
-    String,
-    nullable=True
-)
-
-ai_model = Column(
-    String(100),
-    nullable=True
-)
+        default=datetime.utcnow,
         onupdate=datetime.utcnow
     )
-
