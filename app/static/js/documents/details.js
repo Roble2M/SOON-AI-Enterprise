@@ -3,7 +3,10 @@
 // Document Details
 // ========================================
 
-import { getDocument } from "./api.js";
+import {
+    getDocument,
+    deleteDocument
+} from "./api.js";
 
 let currentDocument = null;
 
@@ -55,6 +58,18 @@ export function initializeDetails() {
         });
 
     }
+
+const confirmDelete =
+    document.getElementById("confirmDelete");
+
+if (confirmDelete) {
+
+    confirmDelete.addEventListener(
+        "click",
+        handleDelete
+    );
+
+}
 
 }
 
@@ -125,6 +140,39 @@ function closeModal() {
     document
         .getElementById("modalOverlay")
         .style.display = "none";
+
+}
+
+// ----------------------------------------
+// Delete
+// ----------------------------------------
+
+async function handleDelete() {
+
+    if (!currentDocument)
+        return;
+
+    try {
+
+        await deleteDocument(
+            currentDocument.id
+        );
+
+        closeModal();
+
+        location.reload();
+
+    }
+
+    catch (error) {
+
+        console.error(error);
+
+        alert(
+            "Unable to delete document."
+        );
+
+    }
 
 }
 
