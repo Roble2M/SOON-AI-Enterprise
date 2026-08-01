@@ -1,30 +1,54 @@
-import { renderPdf } from "./renderers/pdf.js";
-import { renderImage } from "./renderers/image.js";
-import { renderUnsupported } from "./renderers/unsupported.js";
+// ========================================
+// SOON AI Enterprise
+// Preview Module
+// ========================================
 
-export function renderPreview(document) {
+import { getDocument } from "./api.js";
 
-    if (!document) {
-        return;
-    }
+export function initializePreview() {
 
-    const type = document.file_type.toLowerCase();
+    document
+        .querySelectorAll(".preview-btn")
+        .forEach(button => {
 
-    switch (type) {
+            button.addEventListener("click", async () => {
 
-        case "pdf":
-            renderPdf(document);
-            break;
+                try {
 
-        case "png":
-        case "jpg":
-        case "jpeg":
-        case "webp":
-            renderImage(document);
-            break;
+                    const id = button.dataset.id;
 
-        default:
-            renderUnsupported(document);
-    }
+                    const document =
+                        await getDocument(id);
+
+                    if (!document.file_url) {
+
+                        alert(
+                            "Preview unavailable."
+                        );
+
+                        return;
+
+                    }
+
+                    window.open(
+                        document.file_url,
+                        "_blank"
+                    );
+
+                }
+
+                catch (error) {
+
+                    console.error(error);
+
+                    alert(
+                        "Unable to preview document."
+                    );
+
+                }
+
+            });
+
+        });
 
 }
