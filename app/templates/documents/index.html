@@ -1,39 +1,38 @@
 {% extends "layouts/base.html" %}
 
-{% block title %}
-Documents
-{% endblock %}
+{% block title %}Enterprise Document Center{% endblock %}
 
 {% block styles %}
-<link rel="stylesheet"
-      href="/static/css/documents.css">
+<link rel="stylesheet" href="/static/css/documents.css">
 {% endblock %}
 
 {% block content %}
 
 <div class="documents-page">
 
-    <!-- Header -->
+    <!-- =======================================================
+         Page Header
+    ======================================================== -->
 
     <div class="documents-header">
 
         <div>
 
             <h1 class="page-title">
-                📁 Documents
+                Enterprise Document Center
             </h1>
 
             <p class="page-subtitle">
-                Upload, organize and analyze your documents.
+                Manage, upload and analyze company documents with AI.
             </p>
 
         </div>
 
         <button
-            id="upload-btn"
             class="btn btn-primary"
-        >
-            <i class="bi bi-upload"></i>
+            id="uploadButton">
+
+            <i class="bi bi-cloud-arrow-up"></i>
 
             Upload Files
 
@@ -41,202 +40,136 @@ Documents
 
     </div>
 
-    <!-- Stats -->
+    <!-- =======================================================
+         Statistics
+    ======================================================== -->
 
-   <div class="kpi-card">
+    <div class="documents-stats">
 
-    <div class="kpi-header">
+        <div class="stat-card">
 
-        <div class="kpi-icon blue">
+            <span class="stat-label">
 
-            <i class="bi bi-folder2-open"></i>
+                Total Documents
+
+            </span>
+
+            <h2>
+
+                {{ stats.total_documents }}
+
+            </h2>
 
         </div>
 
-        <span class="kpi-badge positive">
+        <div class="stat-card">
 
-            +5
+            <span class="stat-label">
 
-        </span>
+                AI Ready
 
-    </div>
+            </span>
 
-    <div class="kpi-title">
+            <h2>
 
-        Total Documents
+                {{ stats.total_documents }}
 
-    </div>
+            </h2>
 
-    <div class="kpi-value">
-
-        {{ stats.total_documents }}
-
-    </div>
-
-    <div class="kpi-description">
-
-        Documents uploaded this week
-
-    </div>
-
-    <div class="kpi-trend">
-
-        <i class="bi bi-arrow-up"></i>
-
-        +55% vs last week
-
-    </div>
-
-</div>
-    <!-- Upload Area -->
-
-    <div
-        id="upload-zone"
-        class="upload-zone"
-    >
-
-        <div class="upload-icon">
-            📂
         </div>
 
-        <h3>
-            Drag & Drop Files Here
-        </h3>
+        <div class="stat-card">
 
-        <p>
-            or click the button below to browse your computer
-        </p>
+            <span class="stat-label">
 
-        <button
-            id="browse-btn"
-            class="btn btn-outline-primary"
-        >
-            Browse Files
-        </button>
+                Processing
 
-        <input
-            id="file-input"
-            type="file"
-            hidden
-            multiple
-        />
+            </span>
 
-        <div
-            id="upload-progress"
-            class="upload-progress d-none"
-        >
+            <h2>
 
-            <div class="progress">
+                0
 
-                <div
-                    id="upload-bar"
-                    class="progress-bar progress-bar-striped progress-bar-animated"
-                    style="width:0%;"
-                >
-                    0%
+            </h2>
+
+        </div>
+
+    </div>
+
+    <!-- =======================================================
+         Search
+    ======================================================== -->
+
+    {% include "components/search_bar.html" %}
+
+    <!-- =======================================================
+         Upload Zone
+    ======================================================== -->
+
+    {% include "components/upload_zone.html" %}
+
+    <!-- =======================================================
+         Documents
+    ======================================================== -->
+
+    <section
+        id="documentsContainer"
+        class="documents-grid">
+
+        {% if documents %}
+
+            {% for document in documents %}
+
+                {% include "components/document_card.html" %}
+
+            {% endfor %}
+
+        {% else %}
+
+            <div class="empty-state">
+
+                <div class="empty-icon">
+
+                    <i class="bi bi-folder2-open"></i>
+
                 </div>
+
+                <h5>
+
+                    No Documents Available
+
+                </h5>
+
+                <p>
+
+                    Upload your first document to start using
+                    SOON AI Enterprise.
+
+                </p>
 
             </div>
 
-        </div>
+        {% endif %}
 
-    </div>
-
-    <!-- Documents List -->
-
-    <div class="documents-card">
-
-        <div class="card-header">
-
-            <h4>
-                Recent Documents
-            </h4>
-
-            <input
-                id="search-documents"
-                type="text"
-                class="form-control"
-                placeholder="Search documents..."
-            />
-
-        </div>
-
-        <div class="table-responsive">
-
-            <table class="table align-middle">
-
-                <thead>
-
-                    <tr>
-
-                        <th>Name</th>
-
-                        <th>Type</th>
-
-                        <th>Size</th>
-
-                        <th>Status</th>
-
-                        <th>Date</th>
-
-                        <th width="180">
-                            Actions
-                        </th>
-
-                    </tr>
-
-                </thead>
-
-                <tbody id="documents-table">
-
-                    <tr>
-
-                        <td colspan="6">
-
-                            <div class="empty-state">
-
-                                <div class="empty-icon">
-
-                                    📄
-
-                                </div>
-
-                                <h5>
-
-                                    No documents found
-
-                                </h5>
-
-                                <p>
-
-                                    Upload your first document to begin using SOON AI.
-
-                                </p>
-
-                            </div>
-
-                        </td>
-
-                    </tr>
-
-                </tbody>
-
-            </table>
-
-        </div>
-
-    </div>
+    </section>
 
 </div>
 
-{% include "partials/preview_modal.html" %}
+<!-- =======================================================
+     Global Components
+======================================================= -->
+
+{% include "components/modal.html" %}
+
+{% include "components/toast.html" %}
 
 {% endblock %}
 
 {% block scripts %}
 
-<script type="module"
-        src="/static/js/documents/page.js">
+<script
+    type="module"
+    src="/static/js/documents/page.js">
 </script>
 
 {% endblock %}

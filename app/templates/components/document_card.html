@@ -1,0 +1,122 @@
+<div class="document-card">
+
+    <!-- Card Header -->
+    <div class="document-card-header">
+
+        <div class="document-icon">
+
+            {% if document.original_name.lower().endswith(".pdf") %}
+                <i class="bi bi-file-earmark-pdf-fill text-danger"></i>
+
+            {% elif document.original_name.lower().endswith(".docx") %}
+                <i class="bi bi-file-earmark-word-fill text-primary"></i>
+
+            {% elif document.original_name.lower().endswith(".xlsx") %}
+                <i class="bi bi-file-earmark-excel-fill text-success"></i>
+
+            {% elif document.original_name.lower().endswith(".png")
+               or document.original_name.lower().endswith(".jpg")
+               or document.original_name.lower().endswith(".jpeg") %}
+                <i class="bi bi-image-fill text-warning"></i>
+
+            {% else %}
+                <i class="bi bi-file-earmark-fill text-secondary"></i>
+            {% endif %}
+
+        </div>
+
+        <div class="document-menu">
+
+            <button class="icon-button" title="More">
+
+                <i class="bi bi-three-dots-vertical"></i>
+
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- File Name -->
+
+    <h5 class="document-title">
+
+        {{ document.original_name }}
+
+    </h5>
+
+    <!-- Meta -->
+
+    <div class="document-meta">
+
+        <div>
+
+            <i class="bi bi-calendar3"></i>
+
+            {{ document.created_at.strftime("%d %b %Y") }}
+
+        </div>
+
+        {% if document.file_size %}
+
+        <div>
+
+            <i class="bi bi-hdd"></i>
+
+            {{ "%.2f"|format(document.file_size / 1024 / 1024) }} MB
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+    <!-- Status -->
+
+    <div class="document-status">
+
+        <span class="status-badge status-ready">
+
+            Ready
+
+        </span>
+
+    </div>
+
+    <!-- Actions -->
+
+    <div class="document-actions">
+
+        <button
+            class="btn btn-outline"
+            data-id="{{ document.id }}">
+
+            <i class="bi bi-eye"></i>
+
+            Preview
+
+        </button>
+
+        <button
+            class="btn btn-primary"
+            data-id="{{ document.id }}">
+
+            <i class="bi bi-stars"></i>
+
+            AI
+
+        </button>
+
+        <button
+            class="btn btn-danger"
+            data-id="{{ document.id }}">
+
+            <i class="bi bi-trash"></i>
+
+            Delete
+
+        </button>
+
+    </div>
+
+</div>

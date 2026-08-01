@@ -7,25 +7,24 @@ from app.models.document import Document
 
 router = APIRouter(tags=["Document Pages"])
 
-templates = Jinja2Templates(
-    directory="app/templates"
-)
+templates = Jinja2Templates(directory="app/templates")
 
 
-@router.get(
-    "/documents",
-    response_class=HTMLResponse,
-)
+@router.get("/documents", response_class=HTMLResponse)
 def documents_dashboard(request: Request):
 
     db = SessionLocal()
 
     try:
+        documents = (
+            db.query(Document)
+            .order_by(Document.created_at.desc())
+            .all()
+        )
 
-        total_documents = db.query(Document).count()
+        total_documents = len(documents)
 
     finally:
-
         db.close()
 
     return templates.TemplateResponse(
@@ -33,7 +32,8 @@ def documents_dashboard(request: Request):
         name="documents/index.html",
         context={
             "request": request,
-            "title": "Document Center",
+            "title": "Enterprise Document Center",
+            "documents": documents,
             "stats": {
                 "total_documents": total_documents,
             },

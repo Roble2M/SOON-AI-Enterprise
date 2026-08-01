@@ -1,27 +1,56 @@
-:root{
+:root {
 
-    --soon-blue:#0B4EA2;
+    /*==================================================
+      BRAND COLORS
+    ==================================================*/
 
-    --soon-red:#E31E4D;
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
 
-    --soon-white:#FFFFFF;
+    --success: #10b981;
+    --danger: #ef4444;
+    --warning: #f59e0b;
 
-    --soon-light:#F5F7FA;
+    /*==================================================
+      SURFACE
+    ==================================================*/
 
-    --soon-dark:#1F2937;
+    --background: #f4f7fb;
 
-    --sidebar-width:270px;
+    --surface: #ffffff;
+    --surface-hover: #f8fafc;
+    --surface-active: #eef4ff;
 
-    --header-height:70px;
+    /*==================================================
+      TEXT
+    ==================================================*/
 
-}
+    --text-color: #1f2937;
+    --text-muted: #6b7280;
 
-body{
+    /* backward compatibility */
 
-    font-family:'Poppins',sans-serif;
+    --text: var(--text-color);
+    --text-light: var(--text-muted);
 
-    background:var(--soon-light);
+    /*==================================================
+      BORDER
+    ==================================================*/
 
-    margin:0;
+    --border-light: #e5e7eb;
+
+    /*==================================================
+      RADIUS
+    ==================================================*/
+
+    --radius: 14px;
+
+    /*==================================================
+      SHADOWS
+    ==================================================*/
+
+    --shadow: 0 8px 24px rgba(15,23,42,.08);
+
+    --shadow-hover: 0 18px 40px rgba(15,23,42,.12);
 
 }
