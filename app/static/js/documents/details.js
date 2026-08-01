@@ -1,106 +1,110 @@
 // ========================================
 // SOON AI Enterprise
-// Feature: Document Details
-// Sprint: 4.3
+// Document Details
 // ========================================
 
 import { getDocument } from "./api.js";
-import { showToast } from "../common/toast.js";
-import { downloadDocument } from "./api.js";
+
+let currentDocument = null;
 
 // ----------------------------------------
-// Open Details
+// Initialize
 // ----------------------------------------
 
-export async function openDocumentDetails(documentId) {
+export function initializeDetails() {
 
-    try {
+    document
+        .querySelectorAll(".details-btn")
+        .forEach(button => {
 
-        currentDocument = await getDocument(documentId);
+            button.addEventListener("click", async () => {
 
-        populateDetails(currentDocument);
+                const id = button.dataset.id;
 
-        openModal();
+                await openDetails(id);
 
-    } catch (error) {
+            });
 
-        console.error(error);
+        });
 
-        showToast(
-            "Unable to load document.",
-            "error"
+    const closeButton =
+        document.getElementById("closeModal");
+
+    if (closeButton) {
+
+        closeButton.addEventListener(
+            "click",
+            closeModal
         );
+
+    }
+
+    const overlay =
+        document.getElementById("modalOverlay");
+
+    if (overlay) {
+
+        overlay.addEventListener("click", e => {
+
+            if (e.target === overlay) {
+
+                closeModal();
+
+            }
+
+        });
 
     }
 
 }
 
 // ----------------------------------------
-// Load Document
+// Open
 // ----------------------------------------
 
-async function currentDocument = await getDocument(documentId); {
+async function openDetails(id) {
 
-    // API implementation
-    // will be added next phase
+    try {
 
-    return {
+        currentDocument =
+            await getDocument(id);
 
-        id: documentId,
+        populateModal(currentDocument);
 
-        filename: "",
+        openModal();
 
-        original_name: "",
+    }
 
-        file_type: "",
+    catch (error) {
 
-        file_size: 0,
+        console.error(error);
 
-        status: "",
+        alert("Unable to load document.");
 
-        created_at: ""
-        
-        renderPreview(document);
-
-    };
+    }
 
 }
 
 // ----------------------------------------
-// Populate UI
+// Populate
 // ----------------------------------------
 
-import {
-    formatFileSize,
-    formatDate
-} from "../common/utils.js";
+function populateModal(doc) {
 
-function populateDetails(document) {
+    document.getElementById("modalTitle").textContent =
+        doc.original_name;
 
-    document.getElementById(
-        "document-title"
-    ).textContent =
-        document.original_name;
+    document.getElementById("detailType").textContent =
+        doc.file_type.toUpperCase();
 
-    document.getElementById(
-        "document-type"
-    ).textContent =
-        document.file_type.toUpperCase();
+    document.getElementById("detailSize").textContent =
+        formatSize(doc.file_size);
 
-    document.getElementById(
-        "document-size"
-    ).textContent =
-        formatFileSize(document.file_size);
+    document.getElementById("detailDate").textContent =
+        formatDate(doc.created_at);
 
-    document.getElementById(
-        "document-date"
-    ).textContent =
-        formatDate(document.created_at);
-
-    document.getElementById(
-        "document-status"
-    ).textContent =
-        document.status;
+    document.getElementById("detailStatus").textContent =
+        doc.status;
 
 }
 
@@ -110,38 +114,37 @@ function populateDetails(document) {
 
 function openModal() {
 
-    const modalElement =
-        document.getElementById("previewModal");
+    document
+        .getElementById("modalOverlay")
+        .style.display = "flex";
 
-    const modal =
-        new bootstrap.Modal(modalElement);
+}
 
-    modal.show();
+function closeModal() {
+
+    document
+        .getElementById("modalOverlay")
+        .style.display = "none";
 
 }
 
 // ----------------------------------------
-// DownLoad Document
+// Helpers
 // ----------------------------------------
 
+function formatSize(bytes) {
 
+    return (
+        bytes /
+        1024 /
+        1024
+    ).toFixed(2) + " MB";
 
+}
 
-const downloadButton =
-    document.getElementById("download-button");
+function formatDate(date) {
 
-downloadButton.onclick = async () => {
+    return new Date(date)
+        .toLocaleDateString();
 
-    try {
-
-        await downloadDocument(currentDocument.id);
-
-    } catch (error) {
-
-        console.error(error);
-
-        alert("Download failed.");
-
-    }
-
-};
+}
