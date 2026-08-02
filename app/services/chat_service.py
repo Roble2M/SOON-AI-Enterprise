@@ -33,11 +33,16 @@ class ChatService:
     # AI Conversation
     # -------------------------
 
-    def ask(self, session_id: int, prompt: str):
+    def ask(
+    self,
+    chat_id: int,
+    prompt: str,
+    document_id: int | None = None,
+):
 
         # Save user message
         self.repo.save_message(
-            session_id,
+            chat_id,
             "user",
             prompt,
         )
@@ -50,12 +55,12 @@ class ChatService:
 
         # Save assistant response
         self.repo.save_message(
-            session_id,
+            chat_id,
             "assistant",
             answer,
         )
 
         return answer
 
-    def history(self, session_id: int):
-        return self.repo.get_messages(session_id)
+    def history(self, chat_id: int):
+        return self.repo.get_messages(chat_id)

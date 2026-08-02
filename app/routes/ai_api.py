@@ -128,9 +128,10 @@ async def send_message(
         )
 
     answer = service.ask(
-        chat_id,
-        req.prompt,
-    )
+    chat_id=chat_id,
+    prompt=req.prompt,
+    document_id=req.document_id,
+)
 
     return {
         "chat_id": chat_id,
