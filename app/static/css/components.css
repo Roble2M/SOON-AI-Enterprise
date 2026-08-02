@@ -165,3 +165,31 @@
     margin-top:20px;
 
 }
+
+/* ========================================
+   AI Summary
+======================================== */
+
+.ai-summary-content{
+
+    margin-top:16px;
+
+    padding:18px;
+
+    background:#f8f9fc;
+
+    border-radius:12px;
+
+    border:1px solid #e6e8ef;
+
+    max-height:420px;
+
+    overflow-y:auto;
+
+    white-space:pre-wrap;
+
+    line-height:1.7;
+
+    font-size:15px;
+
+}

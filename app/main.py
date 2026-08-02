@@ -9,6 +9,7 @@ from app.database.init_db import init_db
 from app.routes.dashboard_page import router as dashboard_page_router
 from app.routes.document import router as document_router
 from app.routes.document_page import router as document_page_router
+from app.routes.document_ai import router as document_ai_router
 from app.routes.auth import router as auth_router
 from app.routes.user import router as user_router
 from app.routes.ai import router as ai_router
@@ -50,6 +51,7 @@ app.mount(
 app.include_router(dashboard_page_router)
 app.include_router(document_router)
 app.include_router(document_page_router)
+app.include_router(document_ai_router)
 app.include_router(auth_router)
 app.include_router(user_router)
 app.include_router(ai_router)

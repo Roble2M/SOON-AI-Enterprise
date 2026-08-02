@@ -2,6 +2,10 @@
 
     <div class="modal-window">
 
+        <!-- =============================== -->
+        <!-- Header -->
+        <!-- =============================== -->
+
         <div class="modal-header">
 
             <h4 id="modalTitle"></h4>
@@ -12,131 +16,172 @@
 
         </div>
 
+        <!-- =============================== -->
+        <!-- Body -->
+        <!-- =============================== -->
+
         <div id="modalBody">
 
-    <div class="document-details">
+            <!-- =========================== -->
+            <!-- Document Details -->
+            <!-- =========================== -->
 
-        <div class="detail-row">
-            <strong>Type</strong>
-            <span id="detailType"></span>
+            <div class="document-details">
+
+                <div class="detail-row">
+                    <strong>Type</strong>
+                    <span id="detailType"></span>
+                </div>
+
+                <div class="detail-row">
+                    <strong>Size</strong>
+                    <span id="detailSize"></span>
+                </div>
+
+                <div class="detail-row">
+                    <strong>Uploaded</strong>
+                    <span id="detailDate"></span>
+                </div>
+
+                <div class="detail-row">
+                    <strong>Status</strong>
+                    <span id="detailStatus"></span>
+                </div>
+
+                <div class="detail-row">
+                    <strong>AI Status</strong>
+                    <span id="detailAIStatus">
+                        Pending
+                    </span>
+                </div>
+
+            </div>
+
+            <hr>
+
+            <!-- =========================== -->
+            <!-- Actions -->
+            <!-- =========================== -->
+
+            <div class="modal-actions">
+
+                <button
+                    class="btn btn-outline"
+                    id="modalPreview">
+
+                    <i class="bi bi-eye"></i>
+
+                    Preview
+
+                </button>
+
+                <button
+                    class="btn btn-primary"
+                    id="modalAI">
+
+                    <i class="bi bi-stars"></i>
+
+                    AI Summary
+
+                </button>
+
+                <button
+                    class="btn btn-danger"
+                    id="modalDelete">
+
+                    <i class="bi bi-trash"></i>
+
+                    Delete
+
+                </button>
+
+            </div>
+
+            <!-- =========================== -->
+            <!-- AI Summary -->
+            <!-- =========================== -->
+
+            <div
+                id="aiSummaryContainer"
+                style="display:none;">
+
+                <hr>
+
+                <h5>
+
+                    <i class="bi bi-stars text-primary"></i>
+
+                    AI Executive Summary
+
+                </h5>
+
+                <div
+                    id="aiSummaryContent"
+                    class="ai-summary-content">
+
+                </div>
+
+            </div>
+
+            <!-- =========================== -->
+            <!-- Delete Confirmation -->
+            <!-- =========================== -->
+
+            <div
+                id="deleteConfirmation"
+                style="display:none; margin-top:20px;">
+
+                <hr>
+
+                <h5 class="text-danger">
+
+                    <i class="bi bi-exclamation-triangle-fill"></i>
+
+                    Delete Document
+
+                </h5>
+
+                <p>
+
+                    Are you sure you want to delete this document?
+
+                </p>
+
+                <p>
+
+                    <strong id="deleteDocumentName"></strong>
+
+                </p>
+
+                <small class="text-danger">
+
+                    This action cannot be undone.
+
+                </small>
+
+                <div class="d-flex gap-2 mt-3">
+
+                    <button
+                        class="btn btn-secondary"
+                        id="cancelDelete">
+
+                        Cancel
+
+                    </button>
+
+                    <button
+                        class="btn btn-danger"
+                        id="confirmDelete">
+
+                        Delete
+
+                    </button>
+
+                </div>
+
+            </div>
+
         </div>
-
-        <div class="detail-row">
-            <strong>Size</strong>
-            <span id="detailSize"></span>
-        </div>
-
-        <div class="detail-row">
-            <strong>Uploaded</strong>
-            <span id="detailDate"></span>
-        </div>
-
-        <div class="detail-row">
-            <strong>Status</strong>
-            <span id="detailStatus"></span>
-        </div>
-
-        <div class="detail-row">
-            <strong>AI Status</strong>
-            <span id="detailAIStatus">Pending</span>
-        </div>
-
-        <hr>
-
-        <div class="modal-actions">
-
-            <button
-                class="btn btn-outline"
-                id="modalPreview">
-
-                <i class="bi bi-eye"></i>
-
-                Preview
-
-            </button>
-
-            <button
-                class="btn btn-primary"
-                id="modalAI">
-
-                <i class="bi bi-stars"></i>
-
-                AI Summary
-
-            </button>
-
-            <button
-                class="btn btn-danger"
-                id="modalDelete">
-
-                <i class="bi bi-trash"></i>
-
-                Delete
-
-            </button>
-
-        </div>
-<!-- Delete <hr> Confirmation -->
-
-<div
-    id="deleteConfirmation"
-    style="display:none; margin-top:20px;">
-
-    <hr>
-
-    <h5 class="text-danger">
-
-        <i class="bi bi-exclamation-triangle-fill"></i>
-
-        Delete Document
-
-    </h5>
-
-    <p>
-
-        Are you sure you want to delete
-        this document?
-
-    </p>
-
-    <p>
-
-        <strong id="deleteDocumentName"></strong>
-
-    </p>
-
-    <small class="text-danger">
-
-        This action cannot be undone.
-
-    </small>
-
-    <div
-        class="d-flex gap-2 mt-3">
-
-        <button
-            class="btn btn-secondary"
-            id="cancelDelete">
-
-            Cancel
-
-        </button>
-
-        <button
-            class="btn btn-danger"
-            id="confirmDelete">
-
-            Delete
-
-        </button>
-
-    </div>
-
-</div>
-
-    </div>
-
-</div>
 
     </div>
 

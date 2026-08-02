@@ -82,11 +82,13 @@ async function openDetails(id) {
     try {
 
         currentDocument =
-            await getDocument(id);
+    await getDocument(id);
 
-        populateModal(currentDocument);
+console.log(currentDocument);
 
-        openModal();
+populateModal(currentDocument);
+        
+openModal();
 
     }
 
@@ -106,8 +108,21 @@ async function openDetails(id) {
 
 function populateModal(doc) {
 
+     console.log("DOC =", doc);
+    console.log("DOC ID =", doc.id);
+
     document.getElementById("modalTitle").textContent =
         doc.original_name;
+
+  const aiButton = document.getElementById("modalAI");
+
+console.log("AI Button =", aiButton);
+
+console.log("Document ID =", doc.id);
+
+aiButton.dataset.id = String(doc.id);
+
+console.log("Dataset after =", aiButton.dataset.id);
 
     document.getElementById("detailType").textContent =
         doc.file_type.toUpperCase();
@@ -120,6 +135,14 @@ function populateModal(doc) {
 
     document.getElementById("detailStatus").textContent =
         doc.status;
+
+document
+    .getElementById("aiSummaryContainer")
+    .style.display = "none";
+
+document
+    .getElementById("aiSummaryContent")
+    .textContent = "";
 
 }
 
@@ -141,8 +164,15 @@ function closeModal() {
         .getElementById("modalOverlay")
         .style.display = "none";
 
-}
+    document
+        .getElementById("aiSummaryContainer")
+        .style.display = "none";
 
+    document
+        .getElementById("aiSummaryContent")
+        .textContent = "";
+
+}
 // ----------------------------------------
 // Delete
 // ----------------------------------------
