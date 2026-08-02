@@ -652,3 +652,75 @@ opacity:1;
 }
 
 }
+
+/* ========================================
+   Attachment Preview
+======================================== */
+
+.attachment-preview {
+
+    margin: 12px 20px 0;
+
+}
+
+.attachment-card {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    padding: 10px 14px;
+
+    border: 1px solid #dbe3f0;
+
+    border-radius: 12px;
+
+    background: #f8fafc;
+
+}
+
+.attachment-info {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+}
+
+.attachment-icon {
+
+    font-size: 18px;
+
+}
+
+#attachment-name {
+
+    font-weight: 500;
+
+    color: #334155;
+
+}
+
+.attachment-remove {
+
+    border: none;
+
+    background: transparent;
+
+    font-size: 18px;
+
+    cursor: pointer;
+
+    color: #ef4444;
+
+}
+
+.attachment-remove:hover {
+
+    color: #b91c1c;
+
+}

@@ -7,6 +7,7 @@ import {
     createChat,
 } from "./api.js";
 
+let allChats = [];
 let currentChatId = null;
 
 // -----------------------------
@@ -17,9 +18,9 @@ export async function loadChats() {
 
     try {
 
-        const chats = await getChats();
+        allChats = await getChats();
 
-        renderChats(chats);
+renderChats(allChats);
 
     } catch (err) {
 
@@ -134,5 +135,31 @@ export async function newChat() {
 export function getCurrentChatId() {
 
     return currentChatId;
+
+}
+
+// -----------------------------
+// Search
+// -----------------------------
+
+export function initializeSearch() {
+
+    const input = document.getElementById("chat-search");
+
+    if (!input) return;
+
+    input.addEventListener("input", () => {
+
+        const keyword = input.value
+            .trim()
+            .toLowerCase();
+
+        const filtered = allChats.filter(chat =>
+            chat.title.toLowerCase().includes(keyword)
+        );
+
+        renderChats(filtered);
+
+    });
 
 }

@@ -128,3 +128,28 @@ export async function sendMessage(
 
     return await response.json();
 }
+
+// ----------------------------
+// Upload Attachment
+// ----------------------------
+
+export async function uploadAttachment(file) {
+
+    const formData = new FormData();
+
+    formData.append("file", file);
+
+    const response = await fetch(
+        `${API}/documents`,
+        {
+            method: "POST",
+            body: formData,
+        }
+    );
+
+    if (!response.ok)
+        throw new Error("Unable to upload document.");
+
+    return await response.json();
+
+}

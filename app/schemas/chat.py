@@ -17,6 +17,7 @@ class RenameChatRequest(BaseModel):
 
 class SendMessageRequest(BaseModel):
     prompt: str
+    document_id: int | None = None
 
 
 # -------------------------

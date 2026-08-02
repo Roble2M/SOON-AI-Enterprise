@@ -7,7 +7,7 @@ router = APIRouter(tags=["AI"])
 templates = Jinja2Templates(directory="app/templates")
 
 
-@router.get("/ai", response_class=HTMLResponse)
+@router.get("/ai/workspace", response_class=HTMLResponse)
 def workspace(request: Request):
 
     return templates.TemplateResponse(

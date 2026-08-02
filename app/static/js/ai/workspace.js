@@ -6,6 +6,7 @@ import {
     loadChats,
     newChat,
     getCurrentChatId,
+    initializeSearch,
 } from "./sidebar.js";
 
 import {
@@ -13,7 +14,10 @@ import {
     sendCurrentMessage,
 } from "./messages.js";
 
-import { bindChatActions } from "./actions.js";
+import {
+    bindChatActions,
+    initializeAttachment,
+} from "./actions.js";
 
 // ----------------------------------------
 // Startup
@@ -25,8 +29,10 @@ window.addEventListener(
 
         // Load sidebar
         await loadChats();
+        initializeSearch();
 
         bindChatActions();
+        initializeAttachment();
         // New Chat button
         document
             .getElementById("new-chat-btn")

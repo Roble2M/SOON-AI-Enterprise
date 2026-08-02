@@ -5,6 +5,7 @@
 import {
     renameChat,
     deleteChat,
+    uploadAttachment,
 } from "./api.js";
 
 import {
@@ -15,11 +16,14 @@ import {
 let renameModal;
 let deleteModal;
 
+let currentAttachment = null;
+
 // ----------------------------------------
 // Initialize
 // ----------------------------------------
 
 export function bindChatActions() {
+                initializeAttachmentEvents();
 
     renameModal = new bootstrap.Modal(
         document.getElementById("renameChatModal")
@@ -188,5 +192,94 @@ async function confirmDelete() {
         console.error(err);
 
     }
+
+}
+
+// ----------------------------------------
+// Attachment
+// ----------------------------------------
+
+export function initializeAttachment() {
+
+    initializeAttachmentEvents();
+
+}
+
+function initializeAttachmentEvents() {
+
+    const uploadButton =
+        document.getElementById("upload-btn");
+
+    const input =
+        document.getElementById("attachment-input");
+
+    const remove =
+        document.getElementById("remove-attachment");
+
+    uploadButton?.addEventListener(
+        "click",
+        () => input.click()
+    );
+
+    input?.addEventListener(
+        "change",
+        uploadSelectedFile
+    );
+
+    remove?.addEventListener(
+        "click",
+        clearAttachment
+    );
+
+}
+
+async function uploadSelectedFile(e) {
+
+    const file = e.target.files[0];
+
+    if (!file)
+        return;
+
+    try {
+
+const uploaded =
+    await uploadAttachment(file);
+
+currentAttachment = uploaded;
+
+document.getElementById(
+    "attachment-name"
+).textContent =
+    uploaded.original_name;
+
+        document.getElementById(
+            "attachment-preview"
+        ).style.display = "block";
+
+    }
+
+    catch (err) {
+
+        console.error(err);
+
+        alert(
+            "Unable to upload attachment."
+        );
+
+    }
+
+}
+
+function clearAttachment() {
+
+    currentAttachment = null;
+
+    document.getElementById(
+        "attachment-input"
+    ).value = "";
+
+    document.getElementById(
+        "attachment-preview"
+    ).style.display = "none";
 
 }

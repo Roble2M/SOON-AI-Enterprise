@@ -171,15 +171,52 @@
             </button>
 
         </footer>
+<input
+    id="attachment-input"
+    type="file"
+    hidden
+    accept=".pdf,.doc,.docx,.txt,.xlsx,.ppt,.pptx">
+<div
+    id="attachment-preview"
+    class="attachment-preview"
+    style="display:none; margin:12px 0;">
+
+    <div
+        style="
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            padding:10px 14px;
+            border:1px solid #ddd;
+            border-radius:10px;
+            background:#f8f9fa;
+        ">
+
+        <span id="attachment-name"></span>
+
+        <button
+            id="remove-attachment"
+            type="button"
+            class="btn btn-sm btn-outline-danger">
+
+            ✕
+
+        </button>
+
+    </div>
+
+</div>
 
     </section>
 
 </div>
 
-{% endblock %}
 {% include "partials/modals.html" %}
+
+{% endblock %}
+
 {% block scripts %}
-
-<script type="module" src="/static/js/ai/workspace.js"></script>
-
+<script type="module"
+        src="/static/js/ai/workspace.js">
+</script>
 {% endblock %}
