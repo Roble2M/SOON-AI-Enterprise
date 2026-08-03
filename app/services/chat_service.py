@@ -2,6 +2,7 @@ from sqlalchemy.orm import Session
 
 from app.repositories.chat_repository import ChatRepository
 from app.services.ai_service import ai_service
+from app.services.ai.document_context import DocumentContextService
 
 
 
@@ -10,6 +11,7 @@ class ChatService:
     def __init__(self, db: Session):
         self.db = db
         self.repo = ChatRepository(db)
+        self.document_context = DocumentContextService(db)
 
     # -------------------------
     # Chat Sessions
@@ -30,16 +32,19 @@ class ChatService:
     def rename_chat(self, session_id: int, title: str):
         return self.repo.rename_session(session_id, title)
 
+    def history(self, chat_id: int):
+        return self.repo.get_messages(chat_id)
+
     # -------------------------
     # AI Conversation
     # -------------------------
 
     def ask(
-    self,
-    chat_id: int,
-    prompt: str,
-    document_id: int | None = None,
-):
+        self,
+        chat_id: int,
+        prompt: str,
+        document_id: int | None = None,
+    ):
 
         # Save user message
         self.repo.save_message(
@@ -48,11 +53,12 @@ class ChatService:
             prompt,
         )
 
-        # TODO:
-        # Sprint 3:
-        # Load conversation history and send it to AI.
+        final_prompt = self.document_context.build_prompt(
+            document_id,
+            prompt,
+        )
 
-        answer = ai_service.ask(prompt)
+        answer = ai_service.ask(final_prompt)
 
         # Save assistant response
         self.repo.save_message(
@@ -63,5 +69,4 @@ class ChatService:
 
         return answer
 
-    def history(self, chat_id: int):
-        return self.repo.get_messages(chat_id)
+    

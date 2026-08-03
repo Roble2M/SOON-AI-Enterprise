@@ -16,7 +16,7 @@ import {
 let renameModal;
 let deleteModal;
 
-let currentAttachment = null;
+window.currentAttachment = null;
 
 // ----------------------------------------
 // Initialize
@@ -245,7 +245,7 @@ async function uploadSelectedFile(e) {
 const uploaded =
     await uploadAttachment(file);
 
-currentAttachment = uploaded;
+window.currentAttachment = uploaded;
 
 document.getElementById(
     "attachment-name"
@@ -272,7 +272,7 @@ document.getElementById(
 
 function clearAttachment() {
 
-    currentAttachment = null;
+    window.currentAttachment = null;
 
     document.getElementById(
         "attachment-input"

@@ -29,5 +29,35 @@ class DocumentContextService:
 
         return text[:12000]
 
+    def build_prompt(
+        self,
+        document_id: int | None,
+        user_prompt: str,
+    ) -> str:
+
+        if not document_id:
+            return user_prompt
+
+        context = self.build_context(document_id)
+
+        if not context:
+            return user_prompt
+
+        return f"""
+You are SOON AI Enterprise Assistant.
+
+Answer the user's question using the attached document.
+
+================ DOCUMENT ================
+
+{context}
+
+==========================================
+
+User Question:
+
+{user_prompt}
+"""
+
 
 document_context_service = DocumentContextService

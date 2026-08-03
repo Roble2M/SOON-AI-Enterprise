@@ -104,6 +104,7 @@ export async function deleteChat(chatId) {
 export async function sendMessage(
     chatId,
     prompt,
+    documentId = null,
 ) {
 
     const response = await fetch(
@@ -117,8 +118,9 @@ export async function sendMessage(
             },
 
             body: JSON.stringify({
-                prompt
-            }),
+    prompt,
+    document_id: documentId,
+}),
 
         }
     );

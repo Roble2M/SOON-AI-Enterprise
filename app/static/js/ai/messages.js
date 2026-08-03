@@ -293,19 +293,23 @@ export async function sendCurrentMessage(chatId) {
 
     try {
 
-        await sendMessage(
-
-            chatId,
-
-            prompt
-
-        );
+  await sendMessage(
+    chatId,
+    prompt,
+    window.currentAttachment?.id ?? null,
+);
 
         hideTyping();
 
         // Reload latest conversation from server
         await loadConversation(chatId);
+       
+        window.currentAttachment = null;
 
+        document.getElementById("attachment-input").value = "";
+
+        document.getElementById("attachment-preview").style.display = "none";
+ 
     }
 
     catch (err) {
