@@ -4,6 +4,7 @@ from app.repositories.chat_repository import ChatRepository
 from app.services.ai_service import ai_service
 
 
+
 class ChatService:
 
     def __init__(self, db: Session):
