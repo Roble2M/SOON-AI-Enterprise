@@ -7,6 +7,7 @@ from app.schemas.chat import (
     SendMessageRequest,
 )
 from app.services.chat_service import ChatService
+from app.schemas.chat_response import ChatResponse
 
 router = APIRouter(prefix="/api", tags=["AI API"])
 
@@ -108,12 +109,14 @@ async def delete_chat(
         "success": True
     }
 
-
 # --------------------------------
 # Messages
 # --------------------------------
 
-@router.post("/chats/{chat_id}/message")
+@router.post(
+    "/chats/{chat_id}/message",
+    response_model=ChatResponse,
+)
 async def send_message(
     chat_id: int,
     req: SendMessageRequest,
@@ -127,14 +130,10 @@ async def send_message(
             detail="Chat not found",
         )
 
-    answer = service.ask(
-    chat_id=chat_id,
-    prompt=req.prompt,
-    document_id=req.document_id,
-)
+    response = service.ask(
+        chat_id=chat_id,
+        prompt=req.prompt,
+        document_id=req.document_id,
+    )
 
-    return {
-        "chat_id": chat_id,
-        "answer": answer,
-        "messages": service.history(chat_id),
-    }
+    return response

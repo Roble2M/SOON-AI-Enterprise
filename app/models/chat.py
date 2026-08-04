@@ -5,7 +5,7 @@ from sqlalchemy import DateTime
 from sqlalchemy import ForeignKey
 from sqlalchemy import Integer
 from sqlalchemy import Text
-
+from sqlalchemy import ForeignKey
 from sqlalchemy.orm import relationship
 
 from app.database.base import Base
@@ -18,6 +18,13 @@ class ChatSession(Base):
     id = Column(Integer, primary_key=True, index=True)
 
     title = Column(Text, default="New Chat")
+
+    active_document_id = Column(
+    Integer,
+    ForeignKey("documents.id"),
+    nullable=True,
+     
+    )
 
     created_at = Column(
         DateTime,
@@ -35,7 +42,6 @@ class ChatSession(Base):
         back_populates="session",
         cascade="all, delete-orphan"
     )
-
 
 class ChatMessage(Base):
 

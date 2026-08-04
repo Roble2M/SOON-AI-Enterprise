@@ -8,8 +8,12 @@ from app.config import settings
 from app.database.base import Base
 
 # Import models so Alembic can detect them
-from app.models.user import User
+from app.models.chat import ChatSession, ChatMessage
 from app.models.document import Document
+from app.models.document_chunk import DocumentChunk
+from app.models.document_embedding import DocumentEmbedding
+from app.models.ai_analysis import AIAnalysis
+from app.models.user import User
 
 config = context.config
 

@@ -302,13 +302,13 @@ export async function sendCurrentMessage(chatId) {
         hideTyping();
 
         // Reload latest conversation from server
-        await loadConversation(chatId);
-       
-        window.currentAttachment = null;
+        
+      await loadConversation(chatId);
 
-        document.getElementById("attachment-input").value = "";
-
-        document.getElementById("attachment-preview").style.display = "none";
+     // Keep attachment for follow-up questions.
+    // It will only be cleared by:
+   // 1. Remove Attachment (✕)
+  // 2. New Chat
  
     }
 

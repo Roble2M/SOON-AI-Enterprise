@@ -3,7 +3,19 @@ from sqlalchemy.orm import Session
 from app.repositories.chat_repository import ChatRepository
 from app.services.ai_service import ai_service
 from app.services.ai.document_context import DocumentContextService
+from app.services.ai.search_service import SearchService
+from app.services.ai.prompt_builder import prompt_builder
+from app.services.ai.source_service import SourceService
+from app.services.ai.semantic_search_service import (
+    semantic_search_service,
+)
+from app.services.ai.search_orchestrator import (
+    SearchOrchestrator,
+)
 
+from app.services.ai.ranking_service import (
+    ranking_service,
+)
 
 
 class ChatService:
@@ -11,7 +23,10 @@ class ChatService:
     def __init__(self, db: Session):
         self.db = db
         self.repo = ChatRepository(db)
+
         self.document_context = DocumentContextService(db)
+        self.search_service = SearchService(db)
+        self.search = SearchOrchestrator(db)
 
     # -------------------------
     # Chat Sessions
@@ -53,12 +68,46 @@ class ChatService:
             prompt,
         )
 
-        final_prompt = self.document_context.build_prompt(
-            document_id,
-            prompt,
+        # Save attached document for this chat
+        if document_id:
+            self.repo.set_active_document(
+                chat_id,
+                document_id,
+            )
+
+        # Reuse previous document if user didn't attach one
+        if document_id is None:
+            document_id = self.repo.get_active_document(
+                chat_id
+            )
+
+        # Build document context
+        context = self.document_context.build_context(
+            document_id
         )
 
+        # Search knowledge base
+        results = self.search.search(
+              question=prompt,
+              document_id=document_id,
+        )
+
+        # Build final prompt
+        final_prompt = prompt_builder.build(
+            user_prompt=prompt,
+            document_context=context,
+            search_results=results,
+        )
+
+        results = ranking_service.rank(results)
+
+               # Ask AI
         answer = ai_service.ask(final_prompt)
+
+        # Build citations
+        sources = SourceService(self.db).build_sources(
+            results
+        )
 
         # Save assistant response
         self.repo.save_message(
@@ -67,6 +116,7 @@ class ChatService:
             answer,
         )
 
-        return answer
-
-    
+        return {
+            "answer": answer,
+            "sources": sources,
+        }

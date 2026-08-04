@@ -97,3 +97,37 @@ class ChatRepository:
             .order_by(ChatMessage.created_at.asc())
             .all()
         )
+
+    # ----------------------------
+    # Active Document
+    # ----------------------------
+
+    def set_active_document(
+        self,
+        session_id: int,
+        document_id: int | None,
+    ):
+        session = self.get_session(session_id)
+
+        if not session:
+            return None
+
+        session.active_document_id = document_id
+        session.updated_at = datetime.utcnow()
+
+        self.db.commit()
+        self.db.refresh(session)
+
+        return session
+
+    def get_active_document(
+        self,
+        session_id: int,
+    ) -> int | None:
+
+        session = self.get_session(session_id)
+
+        if not session:
+            return None
+
+        return session.active_document_id

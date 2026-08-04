@@ -6,6 +6,7 @@ from sqlalchemy.orm import Session
 
 from app.models.document import Document
 from app.repositories.document_repository import DocumentRepository
+from app.services.ai.chunk_service import ChunkService
 
 
 class DocumentService:
@@ -65,7 +66,13 @@ class DocumentService:
 
         )
 
-        return self.repo.create(document)
+        document = self.repo.create(document)
+
+        ChunkService(self.db).process_document(
+            document
+        )
+
+        return document
 
     # ----------------------------------------
     # List
