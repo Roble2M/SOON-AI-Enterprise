@@ -1,0 +1,12 @@
+.card{
+    border:none;
+    border-radius:12px;
+}
+
+.card-body{
+    min-height:170px;
+}
+
+h2{
+    font-weight:700;
+}

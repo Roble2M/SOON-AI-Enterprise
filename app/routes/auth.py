@@ -6,6 +6,9 @@ from app.repositories.user_repository import UserRepository
 from app.schemas.auth import LoginRequest, LoginResponse
 from app.services.user_service import UserService
 from app.utils.security import verify_password
+from fastapi import Response
+from app.config import settings
+from fastapi.responses import JSONResponse
 
 router = APIRouter(
     prefix="/auth",
@@ -27,6 +30,7 @@ def get_db():
 )
 def login(
     credentials: LoginRequest,
+    response: Response,
     db=Depends(get_db),
 ):
     repository = UserRepository(db)
@@ -57,6 +61,26 @@ def login(
         }
     )
 
+    response.set_cookie(
+        key="access_token",
+        value=access_token,
+        httponly=True,
+        secure=False,
+        samesite="lax",
+        max_age=settings.ACCESS_TOKEN_EXPIRE_MINUTES * 60,
+    )
+
     return LoginResponse(
         access_token=access_token,
+    )
+
+@router.post("/logout")
+def logout(response: Response):
+    response.delete_cookie("access_token")
+
+    return JSONResponse(
+        content={
+            "success": True,
+            "message": "Logged out successfully",
+        }
     )

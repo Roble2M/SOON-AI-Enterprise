@@ -137,3 +137,35 @@ reports/generated/
 *.key
 *.crt
 *.pfx
+
+# ChromaDB
+data/chroma/
+
+# Python
+__pycache__/
+*.pyc
+
+# Environment
+.env
+
+# SQLite
+*.db
+
+# Uploads
+app/static/uploads/
+
+# Logs
+*.log
+
+# Chroma Database
+data/chroma/
+
+# Python
+__pycache__/
+*.pyc
+
+# Environment
+.env
+
+# SQLite
+*.db

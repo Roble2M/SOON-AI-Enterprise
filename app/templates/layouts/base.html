@@ -69,5 +69,25 @@
 {% block scripts %}{% endblock %}
 
 
+<script type="module">
+
+import { logout } from "/static/js/auth/auth.js";
+
+const btn = document.getElementById("logout-btn");
+
+if (btn) {
+
+    btn.addEventListener("click", async (e) => {
+
+        e.preventDefault();
+
+        await logout();
+
+    });
+
+}
+
+</script>
+
 </body>
 </html>

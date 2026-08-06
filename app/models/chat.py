@@ -5,8 +5,8 @@ from sqlalchemy import DateTime
 from sqlalchemy import ForeignKey
 from sqlalchemy import Integer
 from sqlalchemy import Text
-from sqlalchemy import ForeignKey
 from sqlalchemy.orm import relationship
+from sqlalchemy import String
 
 from app.database.base import Base
 

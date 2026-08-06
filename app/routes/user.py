@@ -1,5 +1,7 @@
 from fastapi import APIRouter, Depends, HTTPException
 
+from fastapi import Depends
+from app.auth.permissions import require_role
 from app.auth.dependencies import get_current_user
 from app.database.session import SessionLocal
 from app.models.user import User
@@ -72,7 +74,9 @@ def list_users(
     page: int = 1,
     page_size: int = 20,
     db=Depends(get_db),
-    current_user: User = Depends(require_admin),
+    current_user: User = Depends(
+        require_role("Administrator")
+    ),
 ):
     repository = UserRepository(db)
     service = UserService(repository)
@@ -89,7 +93,6 @@ def list_users(
             for user in users
         ],
     )
-
 
 @router.get("/{user_id}", response_model=UserRead)
 def get_user(
