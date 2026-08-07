@@ -8,53 +8,109 @@
 
 <div class="container-fluid">
 
-    <h2 class="mb-4">
-        <i class="bi bi-gear-fill"></i>
-        System Settings
-    </h2>
+    <div class="d-flex justify-content-between align-items-center mb-4">
 
-    <div class="row g-4">
+        <div>
+            <h2 class="mb-1">
+                <i class="bi bi-gear-fill"></i>
+                System Settings
+            </h2>
 
-        <div class="col-md-4">
-            <div class="card shadow-sm">
-                <div class="card-body">
-
-                    <h5>Application</h5>
-
-                    <p class="text-muted">
-                        Configure application settings.
-                    </p>
-
-                </div>
-            </div>
+            <small class="text-muted">
+                Configure your SOON AI Enterprise platform.
+            </small>
         </div>
 
-        <div class="col-md-4">
-            <div class="card shadow-sm">
-                <div class="card-body">
+    </div>
 
-                    <h5>AI Settings</h5>
+    <ul class="nav nav-tabs mb-4" id="settingsTabs">
 
-                    <p class="text-muted">
-                        Configure AI models and prompts.
-                    </p>
+        <li class="nav-item">
+            <button
+                class="nav-link active"
+                data-bs-toggle="tab"
+                data-bs-target="#general">
+                <i class="bi bi-building"></i>
+                General
+            </button>
+        </li>
 
-                </div>
-            </div>
+        <li class="nav-item">
+            <button
+                class="nav-link"
+                data-bs-toggle="tab"
+                data-bs-target="#ai">
+                <i class="bi bi-cpu"></i>
+                AI
+            </button>
+        </li>
+
+        <li class="nav-item">
+            <button
+                class="nav-link"
+                data-bs-toggle="tab"
+                data-bs-target="#security">
+                <i class="bi bi-shield-lock"></i>
+                Security
+            </button>
+        </li>
+
+        <li class="nav-item">
+            <button
+                class="nav-link"
+                data-bs-toggle="tab"
+                data-bs-target="#email">
+                <i class="bi bi-envelope"></i>
+                Email
+            </button>
+        </li>
+
+        <li class="nav-item">
+            <button
+                class="nav-link"
+                data-bs-toggle="tab"
+                data-bs-target="#appearance">
+                <i class="bi bi-palette"></i>
+                Appearance
+            </button>
+        </li>
+
+        <li class="nav-item">
+            <button
+                class="nav-link"
+                data-bs-toggle="tab"
+                data-bs-target="#backup">
+                <i class="bi bi-database"></i>
+                Backup
+            </button>
+        </li>
+
+    </ul>
+
+    <div class="tab-content">
+
+        <div class="tab-pane fade show active" id="general">
+            {% include "settings/tabs/general.html" %}
         </div>
 
-        <div class="col-md-4">
-            <div class="card shadow-sm">
-                <div class="card-body">
+        <div class="tab-pane fade" id="ai">
+            {% include "settings/tabs/ai.html" %}
+        </div>
 
-                    <h5>Security</h5>
+        <div class="tab-pane fade" id="security">
+            {% include "settings/tabs/security.html" %}
+        </div>
 
-                    <p class="text-muted">
-                        Authentication and permissions.
-                    </p>
+        <div class="tab-pane fade" id="email">
+            {% include "settings/tabs/email.html" %}
+        </div>
 
-                </div>
-            </div>
+        <div class="tab-pane fade" id="appearance">
+            {% include "settings/tabs/appearance.html" %}
+        </div>
+
+        <div class="tab-pane fade" id="backup">
+            {% include "settings/tabs/backup.html" %}
         </div>
 
     </div>
@@ -64,5 +120,7 @@
 {% endblock %}
 
 {% block scripts %}
-<script src="/static/js/settings.js"></script>
+<script type="module"
+        src="/static/js/settings/settings.js">
+</script>
 {% endblock %}

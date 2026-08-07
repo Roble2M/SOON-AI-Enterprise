@@ -1,6 +1,4 @@
-from fastapi import APIRouter
-from fastapi import Depends
-from fastapi import Request
+from fastapi import APIRouter, Depends, Request
 from fastapi.responses import HTMLResponse
 from fastapi.templating import Jinja2Templates
 
@@ -8,9 +6,7 @@ from app.auth.permissions import require_role
 
 router = APIRouter(tags=["Settings"])
 
-templates = Jinja2Templates(
-    directory="app/templates",
-)
+templates = Jinja2Templates(directory="app/templates")
 
 
 @router.get(

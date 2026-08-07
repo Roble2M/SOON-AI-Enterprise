@@ -8,6 +8,12 @@ from app.schemas.chat import (
 )
 from app.services.chat_service import ChatService
 from app.schemas.chat_response import ChatResponse
+from fastapi import Depends
+from app.database.session import get_db
+from app.repositories.system_setting_repository import SystemSettingRepository
+from app.services.system_setting_service import SystemSettingService
+from app.services.ai_settings_service import AISettingsService
+from app.services.ai_service import AIService
 
 router = APIRouter(prefix="/api", tags=["AI API"])
 
@@ -137,3 +143,19 @@ async def send_message(
     )
 
     return response
+
+
+@router.post("/ai/test")
+def test_ai_connection(
+    db=Depends(get_db),
+):
+
+    repository = SystemSettingRepository(db)
+
+    settings_service = SystemSettingService(repository)
+
+    ai_settings = AISettingsService(settings_service)
+
+    ai_service = AIService(ai_settings)
+
+    return ai_service.test_connection()

@@ -1,143 +1,65 @@
-// ========================================
-// SOON AI Enterprise
-// Toast Notifications
-// ========================================
-
-let container = null;
-
-
 // ----------------------------------------
-// Container
+// Bootstrap Toast Utility
 // ----------------------------------------
 
-function getContainer() {
+export function showToast(message, type = "success") {
 
-    if (container)
-        return container;
+    const containerId = "toastContainer";
 
-    container = document.createElement("div");
+    let container = document.getElementById(containerId);
 
-    container.id = "toast-container";
+    if (!container) {
 
-    container.style.position = "fixed";
-    container.style.top = "20px";
-    container.style.right = "20px";
-    container.style.zIndex = "9999";
+        container = document.createElement("div");
 
-    document.body.appendChild(container);
+        container.id = containerId;
 
-    return container;
+        container.className =
+            "toast-container position-fixed top-0 end-0 p-3";
 
-}
+        container.style.zIndex = "9999";
 
-
-// ----------------------------------------
-// Toast
-// ----------------------------------------
-
-export function showToast(
-
-    message,
-
-    type = "success",
-
-    duration = 3000,
-
-) {
-
-    const toast =
-        document.createElement("div");
-
-    toast.className =
-        `soon-toast ${type}`;
-
-    toast.textContent = message;
-
-    Object.assign(
-        toast.style,
-        {
-
-            minWidth: "260px",
-
-            marginBottom: "12px",
-
-            padding: "14px 18px",
-
-            borderRadius: "12px",
-
-            color: "#fff",
-
-            fontWeight: "600",
-
-            boxShadow:
-                "0 8px 24px rgba(0,0,0,.18)",
-
-            opacity: "0",
-
-            transform:
-                "translateX(40px)",
-
-            transition:
-                ".25s",
-
-        }
-    );
-
-    switch (type) {
-
-        case "success":
-
-            toast.style.background =
-                "#10b981";
-
-            break;
-
-        case "error":
-
-            toast.style.background =
-                "#ef4444";
-
-            break;
-
-        case "warning":
-
-            toast.style.background =
-                "#f59e0b";
-
-            break;
-
-        default:
-
-            toast.style.background =
-                "#2563eb";
+        document.body.appendChild(container);
 
     }
 
-    getContainer()
-        .appendChild(toast);
+    const toast = document.createElement("div");
 
-    requestAnimationFrame(() => {
+    toast.className =
+        `toast align-items-center text-bg-${type} border-0`;
 
-        toast.style.opacity = "1";
+    toast.role = "alert";
 
-        toast.style.transform =
-            "translateX(0)";
+    toast.innerHTML = `
 
+        <div class="d-flex">
+
+            <div class="toast-body">
+
+                ${message}
+
+            </div>
+
+            <button
+                type="button"
+                class="btn-close btn-close-white me-2 m-auto"
+                data-bs-dismiss="toast">
+            </button>
+
+        </div>
+
+    `;
+
+    container.appendChild(toast);
+
+    const bsToast = new bootstrap.Toast(toast, {
+        delay: 3000,
     });
 
-    setTimeout(() => {
+    bsToast.show();
 
-        toast.style.opacity = "0";
-
-        toast.style.transform =
-            "translateX(40px)";
-
-        setTimeout(() => {
-
-            toast.remove();
-
-        }, 250);
-
-    }, duration);
+    toast.addEventListener("hidden.bs.toast", () => {
+        toast.remove();
+    });
 
 }

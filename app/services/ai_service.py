@@ -1,38 +1,122 @@
-from openai import OpenAI
+from app.database.session import SessionLocal
 
-from app.config import settings
+from app.repositories.system_setting_repository import (
+    SystemSettingRepository,
+)
 
-client = OpenAI(api_key=settings.OPENAI_API_KEY)
+from app.services.system_setting_service import (
+    SystemSettingService,
+)
+
+from app.services.ai_settings_service import (
+    AISettingsService,
+)
+
+from app.ai.manager import AIManager
+
+from app.core.logging import get_logger
+
+
+logger = get_logger(__name__)
 
 
 class AIService:
 
-    def ask(self, prompt: str) -> str:
+    def __init__(
+        self,
+        ai_settings: AISettingsService,
+    ):
+        self.ai_settings = ai_settings
 
-        try:
+        self.manager = AIManager(
+            ai_settings,
+        )
 
-            response = client.responses.create(
-                model=settings.MODEL_NAME,
-                input=[
-                    {
-                        "role": "system",
-                        "content": (
-                            "You are SOON AI Enterprise Assistant. "
-                            "You help users analyze documents, answer questions, "
-                            "summarize files, and assist with enterprise workflows."
-                        ),
-                    },
-                    {
-                        "role": "user",
-                        "content": prompt,
-                    },
-                ],
-            )
+    # -----------------------------------------
+    # Ask
+    # -----------------------------------------
 
-            return response.output_text
+    def ask(
+        self,
+        prompt: str,
+    ):
 
-        except Exception as e:
-            return f"AI Error: {str(e)}"
+        return self.manager.chat(
+            prompt,
+        )
+
+    # -----------------------------------------
+    # Alias
+    # -----------------------------------------
+
+    def chat(
+        self,
+        prompt: str,
+    ):
+
+        return self.ask(prompt)
+
+    # -----------------------------------------
+    # Embeddings
+    # -----------------------------------------
+
+    def embeddings(
+        self,
+        text: str,
+    ):
+
+        return self.manager.provider().embeddings(
+            text,
+        )
+
+    # -----------------------------------------
+    # Test Connection
+    # -----------------------------------------
+
+    def test_connection(self):
+
+        return self.manager.provider().test_connection()
+
+    # -----------------------------------------
+    # Information
+    # -----------------------------------------
+
+    def provider_name(self):
+
+        return self.ai_settings.provider()
+
+    def current_model(self):
+
+        return self.ai_settings.model()
 
 
-ai_service = AIService()
+# =====================================================
+# Factory
+# =====================================================
+
+def get_ai_service():
+
+    db = SessionLocal()
+
+    repository = SystemSettingRepository(
+        db,
+    )
+
+    settings_service = SystemSettingService(
+        repository,
+    )
+
+    ai_settings = AISettingsService(
+        settings_service,
+    )
+
+    return AIService(
+        ai_settings,
+    )
+
+
+# =====================================================
+# Global Instance
+# =====================================================
+
+ai_service = get_ai_service()

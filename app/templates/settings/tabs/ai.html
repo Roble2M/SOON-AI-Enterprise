@@ -1,0 +1,127 @@
+<div class="card shadow-sm">
+
+    <div class="card-header bg-white">
+        <h5 class="mb-0">
+            <i class="bi bi-cpu"></i>
+            AI Configuration
+        </h5>
+    </div>
+
+    <div class="card-body">
+
+        <div class="row g-4">
+
+            <div class="col-md-6">
+
+                <label class="form-label">
+                    AI Provider
+                </label>
+
+                <select
+                    id="ai_provider"
+                    class="form-select">
+
+                    <option value="openai">
+                        OpenAI
+                    </option>
+
+                    <option value="ollama">
+                        Ollama
+                    </option>
+
+                    <option value="gemini">
+                        Google Gemini
+                    </option>
+
+                    <option value="claude">
+                        Anthropic Claude
+                    </option>
+
+                    <option value="azure">
+                        Azure OpenAI
+                    </option>
+
+                </select>
+
+            </div>
+
+            <div class="col-md-6">
+
+                <label class="form-label">
+                    Model
+                </label>
+
+                <input
+                    id="ai_model"
+                    class="form-control"
+                    placeholder="gpt-5.5">
+
+            </div>
+
+            <div class="col-12">
+
+                <label class="form-label">
+                    API Key
+                </label>
+
+                <input
+                    type="password"
+                    id="ai_api_key"
+                    class="form-control">
+
+            </div>
+
+            <div class="col-md-6">
+
+                <label class="form-label">
+                    Temperature
+                </label>
+
+                <input
+                    id="temperature"
+                    type="number"
+                    step="0.1"
+                    class="form-control">
+
+            </div>
+
+            <div class="col-md-6">
+
+                <label class="form-label">
+                    Max Tokens
+                </label>
+
+                <input
+                    id="max_tokens"
+                    type="number"
+                    class="form-control">
+
+            </div>
+
+        </div>
+
+        <hr>
+
+        <div class="d-flex gap-2 justify-content-end">
+
+            <button
+                class="btn btn-outline-primary"
+                id="testAIConnection">
+
+                Test Connection
+
+            </button>
+
+            <button
+                class="btn btn-primary"
+                id="saveAISettings">
+
+                Save Settings
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
