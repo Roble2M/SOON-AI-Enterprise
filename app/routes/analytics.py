@@ -151,3 +151,15 @@ def tokens(
     ),
 ):
     return service.tokens()
+
+# =====================================================
+# Latency Statistics
+# =====================================================
+
+@router.get("/latency")
+def latency(
+    service: AnalyticsService = Depends(
+        get_analytics_service
+    ),
+):
+    return service.latency()

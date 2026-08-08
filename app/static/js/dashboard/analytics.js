@@ -1,38 +1,54 @@
-import { loadDashboardCards } from "./cards.js";
-
 import {
-    renderProviderChart,
-    renderDailyChart,
-    renderCostChart,
-    renderTokenChart,
-} from "./charts.js";
+    getOverview,
+    getProviders,
+    getModels,
+    getToday,
+    getCost,
+} from "./api.js";
 
-// =============================================
-// Analytics Dashboard
-// =============================================
+let dashboardState = {
+
+    overview: null,
+
+    providers: [],
+
+    models: [],
+
+    today: [],
+
+    cost: null,
+
+};
+
+// -----------------------------------------
+// Load Dashboard
+// -----------------------------------------
 
 export async function initializeAnalyticsDashboard() {
 
-    console.log("Initializing Analytics Dashboard...");
+    console.log("Loading Dashboard...");
 
     try {
 
-        await loadDashboardCards();
+        dashboardState.overview = await getOverview();
 
-        await renderProviderChart();
+        dashboardState.providers = await getProviders();
 
-        await renderDailyChart();
+        dashboardState.models = await getModels();
 
-        await renderCostChart();
+        dashboardState.today = await getToday();
 
-        await renderTokenChart();
+        dashboardState.cost = await getCost();
 
-        console.log("Analytics Dashboard Ready");
+        console.log(
+            "Dashboard Loaded",
+            dashboardState,
+        );
 
     } catch (error) {
 
         console.error(
-            "Analytics initialization failed:",
+            "Dashboard Load Failed",
             error,
         );
 
@@ -40,18 +56,12 @@ export async function initializeAnalyticsDashboard() {
 
 }
 
-// =============================================
-// Auto Refresh
-// =============================================
+// -----------------------------------------
+// Dashboard State
+// -----------------------------------------
 
-export function enableAutoRefresh(interval = 30000) {
+export function getDashboardState() {
 
-    setInterval(async () => {
-
-        console.log("Refreshing Analytics...");
-
-        await initializeAnalyticsDashboard();
-
-    }, interval);
+    return dashboardState;
 
 }

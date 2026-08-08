@@ -1,43 +1,56 @@
-import {
-    getOverview,
-} from "./api.js";
+import { getDashboardState } from "./analytics.js";
 
-// =============================================
-// Dashboard Cards
-// =============================================
+// -----------------------------------------
+// Initialize KPI Cards
+// -----------------------------------------
 
-export async function loadDashboardCards() {
+export function initializeCards() {
 
-    try {
-
-        const data = await getOverview();
-
-        setValue("totalRequests", data.requests);
-        setValue("totalTokens", data.tokens);
-        setValue("totalCost", "$" + data.cost);
-        setValue("averageLatency", data.latency + " ms");
-        setValue("providerName", data.provider);
-        setValue("modelName", data.model);
-
-    } catch (error) {
-
-        console.error(
-            "Failed loading dashboard cards",
-            error,
-        );
-
-    }
+    updateCards();
 
 }
 
-// =============================================
+// -----------------------------------------
+// Update Cards
+// -----------------------------------------
+
+export function updateCards() {
+
+    const state = getDashboardState();
+
+    if (!state.overview) {
+
+        console.warn("Overview data not loaded.");
+
+        return;
+
+    }
+
+    setValue("aiRequests", state.overview.requests);
+
+    setValue("aiTokens", state.overview.tokens);
+
+    setValue("aiLatency", state.overview.latency);
+
+    setValue("aiCost", state.overview.cost);
+
+}
+
+// -----------------------------------------
+// Helper
+// -----------------------------------------
 
 function setValue(id, value) {
 
     const element = document.getElementById(id);
 
-    if (!element)
+    if (!element) {
+
+        console.warn(`Element #${id} not found`);
+
         return;
+
+    }
 
     element.textContent = value;
 

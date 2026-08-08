@@ -103,3 +103,11 @@ class AnalyticsService:
     def tokens(self):
 
         return self.repository.tokens()
+
+    # -----------------------------------------
+    # Latency Statistics
+    # -----------------------------------------
+
+    def latency(self):
+
+        return self.repository.latency()

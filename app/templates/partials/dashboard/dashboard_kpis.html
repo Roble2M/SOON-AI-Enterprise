@@ -1,69 +1,59 @@
 <div class="row g-4">
 
     <div class="col-lg-3 col-md-6">
-
         {% with
-    title="Total Documents",
-    value=document_count,
-    element_id="totalDocuments",
-    icon="folder2-open",
-    color="blue",
-    trend="+5",
-    description="Documents uploaded"
-       %}
-            {% include "partials/kpi_card.html" %}
-        {% endwith %}
-
-    </div>
-
-    <div class="col-lg-3 col-md-6">
-
-        {% with
-    title="Users",
-    value=user_count,
-    element_id="totalUsers",
-    icon="people",
-    color="green",
-    trend="+2",
-    description="Active users"
-       %}
-            {% include "partials/kpi_card.html" %}
-        {% endwith %}
-
-    </div>
-
-    <div class="col-lg-3 col-md-6">
-
-        {% with
-    title="AI Chats",
-    value=0,
-    element_id="totalRequests",
-    icon="robot",
-    color="purple",
-    trend="+18",
-    description="Today's chats"
+            title="AI Requests",
+            value=0,
+            element_id="aiRequests",
+            icon="robot",
+            color="purple",
+            trend="",
+            description="Total requests"
         %}
             {% include "partials/kpi_card.html" %}
         {% endwith %}
-
     </div>
 
     <div class="col-lg-3 col-md-6">
-
         {% with
-    title="Summaries",
-    value=0,
-    element_id="totalSummaries",
-    icon="file-earmark-text",
-    color="orange",
-    trend="+12",
-    description="Generated today"
+            title="Tokens",
+            value=0,
+            element_id="aiTokens",
+            icon="cpu",
+            color="blue",
+            trend="",
+            description="Processed tokens"
         %}
             {% include "partials/kpi_card.html" %}
         {% endwith %}
-
     </div>
 
-</div>
+    <div class="col-lg-3 col-md-6">
+        {% with
+            title="Latency",
+            value="0 ms",
+            element_id="aiLatency",
+            icon="speedometer2",
+            color="green",
+            trend="",
+            description="Average response"
+        %}
+            {% include "partials/kpi_card.html" %}
+        {% endwith %}
+    </div>
+
+    <div class="col-lg-3 col-md-6">
+        {% with
+            title="AI Cost",
+            value="$0.00",
+            element_id="aiCost",
+            icon="cash-stack",
+            color="orange",
+            trend="",
+            description="Estimated usage"
+        %}
+            {% include "partials/kpi_card.html" %}
+        {% endwith %}
+    </div>
 
 </div>

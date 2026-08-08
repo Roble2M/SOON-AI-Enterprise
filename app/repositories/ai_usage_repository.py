@@ -15,10 +15,7 @@ class AIUsageRepository:
     # Create
     # -----------------------------------------
 
-    def create(
-        self,
-        **kwargs,
-    ):
+    def create(self, **kwargs):
 
         usage = AIUsage(**kwargs)
 
@@ -55,7 +52,7 @@ class AIUsageRepository:
         )
 
     # -----------------------------------------
-    # Statistics
+    # Dashboard Statistics
     # -----------------------------------------
 
     def statistics(self):
@@ -87,8 +84,8 @@ class AIUsageRepository:
         return {
             "requests": total_requests,
             "tokens": total_tokens,
-            "cost": round(total_cost, 6),
-            "latency": round(average_latency, 3),
+            "cost": round(float(total_cost), 6),
+            "latency": round(float(average_latency), 3),
         }
 
     # -----------------------------------------
@@ -109,9 +106,9 @@ class AIUsageRepository:
         return [
             {
                 "provider": provider,
-                "requests": count,
+                "requests": requests,
             }
-            for provider, count in rows
+            for provider, requests in rows
         ]
 
     # -----------------------------------------
@@ -132,34 +129,33 @@ class AIUsageRepository:
         return [
             {
                 "model": model,
-                "requests": count,
+                "requests": requests,
             }
-            for model, count in rows
+            for model, requests in rows
         ]
 
-       # -----------------------------------------
-    # Daily Statistics (Last 7 Days)
+    # -----------------------------------------
+    # Daily Statistics
     # -----------------------------------------
 
     def daily_statistics(self):
 
         rows = (
             self.db.query(
-                func.date(AIUsage.created_at).label("day"),
+                func.date(AIUsage.created_at).label("date"),
                 func.count(AIUsage.id).label("requests"),
             )
             .group_by(func.date(AIUsage.created_at))
             .order_by(func.date(AIUsage.created_at))
-            .limit(7)
             .all()
         )
 
         return [
             {
-                "date": str(day),
-                "requests": requests,
+                "date": str(row.date),
+                "requests": row.requests,
             }
-            for day, requests in rows
+            for row in rows
         ]
 
     # -----------------------------------------
@@ -170,20 +166,33 @@ class AIUsageRepository:
 
         rows = (
             self.db.query(
-                func.strftime("%Y-%m", AIUsage.created_at).label("month"),
+                func.strftime(
+                    "%Y-%m",
+                    AIUsage.created_at,
+                ).label("month"),
                 func.count(AIUsage.id).label("requests"),
             )
-            .group_by(func.strftime("%Y-%m", AIUsage.created_at))
-            .order_by(func.strftime("%Y-%m", AIUsage.created_at))
+            .group_by(
+                func.strftime(
+                    "%Y-%m",
+                    AIUsage.created_at,
+                )
+            )
+            .order_by(
+                func.strftime(
+                    "%Y-%m",
+                    AIUsage.created_at,
+                )
+            )
             .all()
         )
 
         return [
             {
-                "month": month,
-                "requests": requests,
+                "month": row.month,
+                "requests": row.requests,
             }
-            for month, requests in rows
+            for row in rows
         ]
 
     # -----------------------------------------
@@ -194,7 +203,7 @@ class AIUsageRepository:
 
         rows = (
             self.db.query(
-                func.date(AIUsage.created_at).label("day"),
+                func.date(AIUsage.created_at).label("date"),
                 func.sum(AIUsage.estimated_cost).label("cost"),
             )
             .group_by(func.date(AIUsage.created_at))
@@ -204,10 +213,10 @@ class AIUsageRepository:
 
         return [
             {
-                "date": str(day),
-                "cost": float(cost or 0),
+                "date": str(row.date),
+                "cost": float(row.cost or 0),
             }
-            for day, cost in rows
+            for row in rows
         ]
 
     # -----------------------------------------
@@ -218,7 +227,7 @@ class AIUsageRepository:
 
         rows = (
             self.db.query(
-                func.date(AIUsage.created_at).label("day"),
+                func.date(AIUsage.created_at).label("date"),
                 func.sum(AIUsage.total_tokens).label("tokens"),
             )
             .group_by(func.date(AIUsage.created_at))
@@ -228,8 +237,32 @@ class AIUsageRepository:
 
         return [
             {
-                "date": str(day),
-                "tokens": int(tokens or 0),
+                "date": str(row.date),
+                "tokens": int(row.tokens or 0),
             }
-            for day, tokens in rows
+            for row in rows
+        ]
+
+    # -----------------------------------------
+    # Latency Statistics
+    # -----------------------------------------
+
+    def latency_statistics(self):
+
+        rows = (
+            self.db.query(
+                func.date(AIUsage.created_at).label("date"),
+                func.avg(AIUsage.latency).label("latency"),
+            )
+            .group_by(func.date(AIUsage.created_at))
+            .order_by(func.date(AIUsage.created_at))
+            .all()
+        )
+
+        return [
+            {
+                "date": str(row.date),
+                "latency": round(float(row.latency or 0), 3),
+            }
+            for row in rows
         ]

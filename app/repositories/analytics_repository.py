@@ -74,3 +74,11 @@ class AnalyticsRepository:
     def tokens(self):
 
         return self.ai_usage.token_statistics()
+
+    # -----------------------------------------
+    # Latency Trend
+    # -----------------------------------------
+
+    def latency(self):
+
+        return self.ai_usage.latency_statistics()

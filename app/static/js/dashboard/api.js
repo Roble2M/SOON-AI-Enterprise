@@ -1,49 +1,64 @@
-// =============================================
-// Analytics API
-// =============================================
-
-const BASE_URL = "/api/analytics";
+const API_BASE = "/api/analytics";
 
 async function request(endpoint) {
 
-    const response = await fetch(`${BASE_URL}${endpoint}`);
+    const response = await fetch(`${API_BASE}${endpoint}`);
 
     if (!response.ok) {
-        throw new Error(`Request failed: ${response.status}`);
+        throw new Error(
+            `HTTP ${response.status} - ${endpoint}`
+        );
     }
 
     return await response.json();
-
 }
+
+// --------------------------------------------
+// Overview
+// --------------------------------------------
 
 export async function getOverview() {
+
     return request("/overview");
+
 }
 
-export async function getToday() {
-    return request("/today");
-}
+// --------------------------------------------
+// Providers
+// --------------------------------------------
 
 export async function getProviders() {
+
     return request("/providers");
+
 }
+
+// --------------------------------------------
+// Models
+// --------------------------------------------
 
 export async function getModels() {
+
     return request("/models");
+
 }
 
-export async function getDaily() {
-    return request("/daily");
+// --------------------------------------------
+// Today's Usage
+// --------------------------------------------
+
+export async function getToday() {
+
+    return request("/today");
+
 }
 
-export async function getMonthly() {
-    return request("/monthly");
-}
+// --------------------------------------------
+// Cost
+// --------------------------------------------
 
 export async function getCost() {
-    return request("/cost");
-}
 
-export async function getTokens() {
-    return request("/tokens");
+    return request("/cost");
+
 }
