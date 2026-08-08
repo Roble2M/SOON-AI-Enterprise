@@ -1,4 +1,8 @@
-document.addEventListener("DOMContentLoaded", () => {
+import {
+    initializeAnalyticsDashboard,
+} from "./dashboard/analytics.js";
+
+document.addEventListener("DOMContentLoaded", async () => {
 
     console.log("Dashboard JS Started");
 
@@ -7,45 +11,40 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const element = document.querySelector("#storageChart");
 
-    console.log(element);
+    if (element) {
 
-    const options = {
+        const options = {
 
-        chart: {
-    type: "donut",
-    width: "100%",
-    height: 320,
-    toolbar: {
-        show: false
-    }
-},
+            chart: {
+                type: "donut",
+                width: "100%",
+                height: 320,
+                toolbar: {
+                    show: false
+                }
+            },
 
-        series: chartValues,
+            series: chartValues,
 
-        labels: chartLabels,
+            labels: chartLabels,
 
-        legend: {
-            position: "bottom"
-        }
+            legend: {
+                position: "bottom"
+            }
 
-    };
+        };
 
-    console.log("Creating Chart...");
+        const chart = new ApexCharts(
+            element,
+            options,
+        );
 
-    try {
+        await chart.render();
 
-        const chart = new ApexCharts(element, options);
-
-        console.log("Chart Object:", chart);
-
-        chart.render();
-
-        console.log("Chart Rendered Successfully");
-
-    } catch (e) {
-
-        console.error(e);
+        console.log("Storage Chart Ready");
 
     }
+
+    await initializeAnalyticsDashboard();
 
 });

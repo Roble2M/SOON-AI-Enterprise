@@ -143,11 +143,12 @@ class ChatService:
         )
 
         logger.info(
-            "AI Provider=%s Model=%s Tokens=%s Latency=%.3fs",
+             "AI Provider=%s Model=%s Tokens=%s Latency=%.3fs",
             response.provider,
             response.model,
-            response.total_tokens,
-            response.latency,
+            response.usage.total_tokens,
+            response.usage.latency,
+
         )
 
         answer = response.answer
@@ -169,11 +170,12 @@ class ChatService:
         )
 
         return {
-            "answer": answer,
-            "provider": response.provider,
-            "model": response.model,
-            "tokens": response.total_tokens,
-            "latency": response.latency,
-            "estimated_cost": response.estimated_cost,
-            "sources": sources,
+           "answer": answer,
+           "provider": response.provider,
+           "model": response.model,
+           "tokens": response.usage.total_tokens,
+           "latency": response.usage.latency,
+           "estimated_cost": response.usage.estimated_cost,
+           "sources": sources,
+
         }

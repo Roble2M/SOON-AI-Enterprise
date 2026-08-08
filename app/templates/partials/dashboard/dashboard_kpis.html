@@ -3,12 +3,45 @@
     <div class="col-lg-3 col-md-6">
 
         {% with
-            title="Total Documents",
-            value=document_count,
-            icon="folder2-open",
-            color="blue",
-            trend="+5",
-            description="Documents uploaded"
+    title="Total Documents",
+    value=document_count,
+    element_id="totalDocuments",
+    icon="folder2-open",
+    color="blue",
+    trend="+5",
+    description="Documents uploaded"
+       %}
+            {% include "partials/kpi_card.html" %}
+        {% endwith %}
+
+    </div>
+
+    <div class="col-lg-3 col-md-6">
+
+        {% with
+    title="Users",
+    value=user_count,
+    element_id="totalUsers",
+    icon="people",
+    color="green",
+    trend="+2",
+    description="Active users"
+       %}
+            {% include "partials/kpi_card.html" %}
+        {% endwith %}
+
+    </div>
+
+    <div class="col-lg-3 col-md-6">
+
+        {% with
+    title="AI Chats",
+    value=0,
+    element_id="totalRequests",
+    icon="robot",
+    color="purple",
+    trend="+18",
+    description="Today's chats"
         %}
             {% include "partials/kpi_card.html" %}
         {% endwith %}
@@ -18,42 +51,13 @@
     <div class="col-lg-3 col-md-6">
 
         {% with
-            title="Users",
-            value=user_count,
-            icon="people",
-            color="green",
-            trend="+2",
-            description="Active users"
-        %}
-            {% include "partials/kpi_card.html" %}
-        {% endwith %}
-
-    </div>
-
-    <div class="col-lg-3 col-md-6">
-
-        {% with
-            title="AI Chats",
-            value=0,
-            icon="robot",
-            color="purple",
-            trend="+18",
-            description="Today's chats"
-        %}
-            {% include "partials/kpi_card.html" %}
-        {% endwith %}
-
-    </div>
-
-    <div class="col-lg-3 col-md-6">
-
-        {% with
-            title="Summaries",
-            value=0,
-            icon="file-earmark-text",
-            color="orange",
-            trend="+12",
-            description="Generated today"
+    title="Summaries",
+    value=0,
+    element_id="totalSummaries",
+    icon="file-earmark-text",
+    color="orange",
+    trend="+12",
+    description="Generated today"
         %}
             {% include "partials/kpi_card.html" %}
         {% endwith %}

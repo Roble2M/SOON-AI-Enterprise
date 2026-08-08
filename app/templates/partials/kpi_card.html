@@ -26,7 +26,12 @@
 
     </div>
 
-    <div class="kpi-value">
+    <div
+        class="kpi-value"
+        {% if element_id %}
+        id="{{ element_id }}"
+        {% endif %}
+    >
 
         {{ value }}
 

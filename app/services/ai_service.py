@@ -4,12 +4,20 @@ from app.repositories.system_setting_repository import (
     SystemSettingRepository,
 )
 
+from app.repositories.ai_usage_repository import (
+    AIUsageRepository,
+)
+
 from app.services.system_setting_service import (
     SystemSettingService,
 )
 
 from app.services.ai_settings_service import (
     AISettingsService,
+)
+
+from app.services.ai_usage_service import (
+    AIUsageService,
 )
 
 from app.ai.manager import AIManager
@@ -25,8 +33,11 @@ class AIService:
     def __init__(
         self,
         ai_settings: AISettingsService,
+        usage_service: AIUsageService,
     ):
+
         self.ai_settings = ai_settings
+        self.usage_service = usage_service
 
         self.manager = AIManager(
             ai_settings,
@@ -41,12 +52,36 @@ class AIService:
         prompt: str,
     ):
 
-        return self.manager.chat(
+        response = self.manager.provider().chat(
             prompt,
         )
 
+        try:
+
+            self.usage_service.record(
+                user_id=None,
+                chat_id=None,
+                provider=response.provider,
+                model=response.model,
+                prompt_tokens=response.usage.prompt_tokens,
+                completion_tokens=response.usage.completion_tokens,
+                total_tokens=response.usage.total_tokens,
+                latency=response.usage.latency,
+                estimated_cost=response.usage.estimated_cost,
+                status="success",
+            )
+
+        except Exception as ex:
+
+            logger.exception(
+                "Failed to record AI usage: %s",
+                ex,
+            )
+
+        return response
+
     # -----------------------------------------
-    # Alias
+    # Chat Alias
     # -----------------------------------------
 
     def chat(
@@ -54,7 +89,9 @@ class AIService:
         prompt: str,
     ):
 
-        return self.ask(prompt)
+        return self.ask(
+            prompt,
+        )
 
     # -----------------------------------------
     # Embeddings
@@ -73,7 +110,9 @@ class AIService:
     # Test Connection
     # -----------------------------------------
 
-    def test_connection(self):
+    def test_connection(
+        self,
+    ):
 
         return self.manager.provider().test_connection()
 
@@ -81,11 +120,15 @@ class AIService:
     # Information
     # -----------------------------------------
 
-    def provider_name(self):
+    def provider_name(
+        self,
+    ):
 
         return self.ai_settings.provider()
 
-    def current_model(self):
+    def current_model(
+        self,
+    ):
 
         return self.ai_settings.model()
 
@@ -98,20 +141,33 @@ def get_ai_service():
 
     db = SessionLocal()
 
-    repository = SystemSettingRepository(
+    # Settings
+
+    settings_repository = SystemSettingRepository(
         db,
     )
 
     settings_service = SystemSettingService(
-        repository,
+        settings_repository,
     )
 
     ai_settings = AISettingsService(
         settings_service,
     )
 
+    # Usage
+
+    usage_repository = AIUsageRepository(
+        db,
+    )
+
+    usage_service = AIUsageService(
+        usage_repository,
+    )
+
     return AIService(
-        ai_settings,
+        ai_settings=ai_settings,
+        usage_service=usage_service,
     )
 
 

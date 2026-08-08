@@ -20,6 +20,9 @@ from app.core.logging import get_logger
 from app.core.exceptions import register_exception_handlers
 from app.routes.settings import router as settings_router
 from app.routes.settings_api import router as settings_api_router
+from app.routes.analytics import (
+    router as analytics_router,
+)
 
 
 logger = get_logger(__name__)
@@ -71,6 +74,7 @@ app.include_router(ai_router)
 app.include_router(ai_api_router)
 app.include_router(settings_router)
 app.include_router(settings_api_router)
+app.include_router(analytics_router)
 
 
 

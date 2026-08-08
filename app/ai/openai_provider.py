@@ -4,10 +4,8 @@ from openai import OpenAI
 
 from app.ai.base import AIProvider
 from app.ai.response import AIResponse
-from app.ai.exceptions import AIProviderError
-from app.core.logging import get_logger
-
-logger = get_logger(__name__)
+from app.ai.usage import AIUsage
+from app.ai.pricing import estimate_cost
 
 
 class OpenAIProvider(AIProvider):
@@ -35,77 +33,63 @@ class OpenAIProvider(AIProvider):
 
         start = time.perf_counter()
 
-        try:
+        response = self.client.responses.create(
+            model=self.model,
+            input=prompt,
+        )
 
-            response = self.client.responses.create(
-                model=self.model,
-                input=prompt,
+        latency = time.perf_counter() - start
+
+        usage_data = getattr(
+            response,
+            "usage",
+            None,
+        )
+
+        prompt_tokens = 0
+        completion_tokens = 0
+        total_tokens = 0
+
+        if usage_data:
+
+            prompt_tokens = getattr(
+                usage_data,
+                "input_tokens",
+                0,
             )
 
-            latency = round(
-                time.perf_counter() - start,
-                3,
+            completion_tokens = getattr(
+                usage_data,
+                "output_tokens",
+                0,
             )
 
-            usage = getattr(
-                response,
-                "usage",
-                None,
+            total_tokens = getattr(
+                usage_data,
+                "total_tokens",
+                prompt_tokens + completion_tokens,
             )
 
-            prompt_tokens = 0
-            completion_tokens = 0
-            total_tokens = 0
+        usage = AIUsage(
+            prompt_tokens=prompt_tokens,
+            completion_tokens=completion_tokens,
+            total_tokens=total_tokens,
+            latency=latency,
+            estimated_cost=estimate_cost(
+            provider="openai",
+            model=self.model,
+            prompt_tokens=prompt_tokens,
+            completion_tokens=completion_tokens,
+        ),
+            finish_reason="completed",
+        )
 
-            if usage:
-
-                prompt_tokens = getattr(
-                    usage,
-                    "input_tokens",
-                    0,
-                )
-
-                completion_tokens = getattr(
-                    usage,
-                    "output_tokens",
-                    0,
-                )
-
-                total_tokens = getattr(
-                    usage,
-                    "total_tokens",
-                    prompt_tokens + completion_tokens,
-                )
-
-            logger.info(
-                "OpenAI | Model=%s | Tokens=%s | Latency=%.3fs",
-                self.model,
-                total_tokens,
-                latency,
-            )
-
-            return AIResponse(
-                answer=response.output_text,
-                provider="OpenAI",
-                model=self.model,
-                prompt_tokens=prompt_tokens,
-                completion_tokens=completion_tokens,
-                total_tokens=total_tokens,
-                latency=latency,
-                estimated_cost=0.0,
-                finish_reason="stop",
-                metadata={},
-            )
-
-        except Exception as ex:
-
-            logger.exception(
-                "OpenAI Provider Error"
-            )
-
-            raise AIProviderError(
-                str(ex)
-            ) from ex
+        return AIResponse(
+            answer=response.output_text,
+            provider="openai",
+            model=self.model,
+            usage=usage,
+        )
 
     # -------------------------------------------------
     # Embeddings
@@ -132,7 +116,7 @@ class OpenAIProvider(AIProvider):
         try:
 
             result = self.chat(
-                "Reply ONLY with OK"
+                "Reply ONLY with OK",
             )
 
             return {

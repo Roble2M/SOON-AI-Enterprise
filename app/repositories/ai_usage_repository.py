@@ -136,3 +136,100 @@ class AIUsageRepository:
             }
             for model, count in rows
         ]
+
+       # -----------------------------------------
+    # Daily Statistics (Last 7 Days)
+    # -----------------------------------------
+
+    def daily_statistics(self):
+
+        rows = (
+            self.db.query(
+                func.date(AIUsage.created_at).label("day"),
+                func.count(AIUsage.id).label("requests"),
+            )
+            .group_by(func.date(AIUsage.created_at))
+            .order_by(func.date(AIUsage.created_at))
+            .limit(7)
+            .all()
+        )
+
+        return [
+            {
+                "date": str(day),
+                "requests": requests,
+            }
+            for day, requests in rows
+        ]
+
+    # -----------------------------------------
+    # Monthly Statistics
+    # -----------------------------------------
+
+    def monthly_statistics(self):
+
+        rows = (
+            self.db.query(
+                func.strftime("%Y-%m", AIUsage.created_at).label("month"),
+                func.count(AIUsage.id).label("requests"),
+            )
+            .group_by(func.strftime("%Y-%m", AIUsage.created_at))
+            .order_by(func.strftime("%Y-%m", AIUsage.created_at))
+            .all()
+        )
+
+        return [
+            {
+                "month": month,
+                "requests": requests,
+            }
+            for month, requests in rows
+        ]
+
+    # -----------------------------------------
+    # Cost Statistics
+    # -----------------------------------------
+
+    def cost_statistics(self):
+
+        rows = (
+            self.db.query(
+                func.date(AIUsage.created_at).label("day"),
+                func.sum(AIUsage.estimated_cost).label("cost"),
+            )
+            .group_by(func.date(AIUsage.created_at))
+            .order_by(func.date(AIUsage.created_at))
+            .all()
+        )
+
+        return [
+            {
+                "date": str(day),
+                "cost": float(cost or 0),
+            }
+            for day, cost in rows
+        ]
+
+    # -----------------------------------------
+    # Token Statistics
+    # -----------------------------------------
+
+    def token_statistics(self):
+
+        rows = (
+            self.db.query(
+                func.date(AIUsage.created_at).label("day"),
+                func.sum(AIUsage.total_tokens).label("tokens"),
+            )
+            .group_by(func.date(AIUsage.created_at))
+            .order_by(func.date(AIUsage.created_at))
+            .all()
+        )
+
+        return [
+            {
+                "date": str(day),
+                "tokens": int(tokens or 0),
+            }
+            for day, tokens in rows
+        ]
