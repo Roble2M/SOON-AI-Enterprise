@@ -5,12 +5,11 @@ async function request(endpoint) {
     const response = await fetch(`${API_BASE}${endpoint}`);
 
     if (!response.ok) {
-        throw new Error(
-            `HTTP ${response.status} - ${endpoint}`
-        );
+        throw new Error(`HTTP ${response.status} - ${endpoint}`);
     }
 
     return await response.json();
+
 }
 
 // --------------------------------------------
@@ -60,5 +59,45 @@ export async function getToday() {
 export async function getCost() {
 
     return request("/cost");
+
+}
+
+// --------------------------------------------
+// Daily Statistics
+// --------------------------------------------
+
+export async function getDaily() {
+
+    return request("/daily");
+
+}
+
+// --------------------------------------------
+// Token Statistics
+// --------------------------------------------
+
+export async function getTokens() {
+
+    return request("/tokens");
+
+}
+
+// --------------------------------------------
+// Monthly Statistics
+// --------------------------------------------
+
+export async function getMonthly() {
+
+    return request("/monthly");
+
+}
+
+// --------------------------------------------
+// Latency
+// --------------------------------------------
+
+export async function getLatency() {
+
+    return request("/latency");
 
 }
