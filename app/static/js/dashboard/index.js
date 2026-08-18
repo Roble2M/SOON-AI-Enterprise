@@ -12,14 +12,15 @@ document.addEventListener("DOMContentLoaded", async () => {
     await initializeAnalyticsDashboard();
 
     initializeCards();
-
     initializeCharts();
-
     initializeTables();
-
     initializeFilters();
-
     initializeAutoRefresh();
+
+    // NEW
+    if (window.initializeChatDashboard) {
+        window.initializeChatDashboard();
+    }
 
     console.log("Dashboard Ready");
 

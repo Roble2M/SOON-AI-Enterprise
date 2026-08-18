@@ -55,5 +55,101 @@
             {% include "partials/kpi_card.html" %}
         {% endwith %}
     </div>
+<div class="row g-4 mt-1">
+
+    <div class="col-lg-3 col-md-6">
+        {% with
+            title="Network Devices",
+            value=0,
+            element_id="networkTotalDevices",
+            icon="hdd-network",
+            color="blue",
+            trend="",
+            description="Monitored devices"
+        %}
+            {% include "partials/kpi_card.html" %}
+        {% endwith %}
+    </div>
+
+    <div class="col-lg-3 col-md-6">
+        {% with
+            title="Online Devices",
+            value=0,
+            element_id="networkOnlineDevices",
+            icon="check-circle",
+            color="green",
+            trend="",
+            description="Currently reachable"
+        %}
+            {% include "partials/kpi_card.html" %}
+        {% endwith %}
+    </div>
+
+    <div class="col-lg-3 col-md-6">
+        {% with
+            title="Offline Devices",
+            value=0,
+            element_id="networkOfflineDevices",
+            icon="x-circle",
+            color="orange",
+            trend="",
+            description="Currently unreachable"
+        %}
+            {% include "partials/kpi_card.html" %}
+        {% endwith %}
+    </div>
+
+    <div class="col-lg-3 col-md-6">
+        {% with
+            title="Open Alerts",
+            value=0,
+            element_id="networkOpenAlerts",
+            icon="bell",
+            color="purple",
+            trend="",
+            description="Active network alerts"
+        %}
+            {% include "partials/kpi_card.html" %}
+        {% endwith %}
+    </div>
+
+</div>
+
+<div class="row g-4 mt-1">
+
+    <div class="col-lg-3 col-md-6">
+        {% with
+            title="Critical Alerts",
+            value=0,
+            element_id="networkCriticalAlerts",
+            icon="exclamation-triangle",
+            color="orange",
+            trend="",
+            description="Open critical alerts"
+        %}
+            {% include "partials/kpi_card.html" %}
+        {% endwith %}
+    </div>
+
+    <div class="col-lg-9">
+        <div class="kpi-card h-100">
+            <div class="kpi-title">
+                Last Network Activity
+            </div>
+
+            <div
+                class="kpi-value"
+                id="networkLastActivity"
+            >
+                -
+            </div>
+
+            <div class="kpi-description">
+                Latest network monitoring event
+            </div>
+        </div>
+    </div>
+
+</div>
 
 </div>

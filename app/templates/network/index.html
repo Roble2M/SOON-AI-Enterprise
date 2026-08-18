@@ -1,0 +1,493 @@
+{% extends "layouts/base.html" %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+    <!-- Header -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+            <h2 class="mb-1">
+                Network Operations Center
+            </h2>
+
+            <p class="text-muted mb-0">
+                SOON AI Enterprise Network Management
+            </p>
+        </div>
+
+        <div>
+            <span class="badge bg-success">
+                Network Module Online
+            </span>
+        </div>
+
+    </div>
+
+
+    <!-- Device KPIs -->
+    <div class="row g-4 mb-4">
+
+        <div class="col-xl-3 col-md-6">
+
+            <div class="card h-100">
+
+                <div class="card-body">
+
+                    <div class="d-flex justify-content-between">
+
+                        <div>
+                            <small class="text-muted">
+                                Total Devices
+                            </small>
+
+                            <h2 class="mt-2 mb-0">
+                                {{ total_devices }}
+                            </h2>
+                        </div>
+
+                        <div class="fs-1 text-primary">
+                            <i class="bi bi-router"></i>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="col-xl-3 col-md-6">
+
+            <div class="card h-100">
+
+                <div class="card-body">
+
+                    <div class="d-flex justify-content-between">
+
+                        <div>
+                            <small class="text-muted">
+                                Online Devices
+                            </small>
+
+                            <h2 class="mt-2 mb-0 text-success">
+                                {{ online_devices }}
+                            </h2>
+                        </div>
+
+                        <div class="fs-1 text-success">
+                            <i class="bi bi-check-circle"></i>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="col-xl-3 col-md-6">
+
+            <div class="card h-100">
+
+                <div class="card-body">
+
+                    <div class="d-flex justify-content-between">
+
+                        <div>
+                            <small class="text-muted">
+                                Offline Devices
+                            </small>
+
+                            <h2 class="mt-2 mb-0 text-danger">
+                                {{ offline_devices }}
+                            </h2>
+                        </div>
+
+                        <div class="fs-1 text-danger">
+                            <i class="bi bi-x-circle"></i>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="col-xl-3 col-md-6">
+
+            <div class="card h-100">
+
+                <div class="card-body">
+
+                    <div class="d-flex justify-content-between">
+
+                        <div>
+                            <small class="text-muted">
+                                Open Alerts
+                            </small>
+
+                            <h2 class="mt-2 mb-0 text-warning">
+                                {{ open_alerts }}
+                            </h2>
+                        </div>
+
+                        <div class="fs-1 text-warning">
+                            <i class="bi bi-exclamation-triangle"></i>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Network Statistics -->
+    <div class="row g-4 mb-4">
+
+        <!-- Interfaces -->
+
+        <div class="col-xl-6">
+
+            <div class="card h-100">
+
+                <div class="card-header">
+
+                    <h5 class="mb-0">
+                        <i class="bi bi-ethernet"></i>
+                        Interface Status
+                    </h5>
+
+                </div>
+
+                <div class="card-body">
+
+                    <div class="row text-center">
+
+                        <div class="col-4">
+
+                            <h3>
+                                {{ total_interfaces }}
+                            </h3>
+
+                            <small class="text-muted">
+                                Total
+                            </small>
+
+                        </div>
+
+                        <div class="col-4">
+
+                            <h3 class="text-success">
+                                {{ online_interfaces }}
+                            </h3>
+
+                            <small class="text-muted">
+                                UP
+                            </small>
+
+                        </div>
+
+                        <div class="col-4">
+
+                            <h3 class="text-danger">
+                                {{ offline_interfaces }}
+                            </h3>
+
+                            <small class="text-muted">
+                                DOWN
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Links -->
+
+        <div class="col-xl-6">
+
+            <div class="card h-100">
+
+                <div class="card-header">
+
+                    <h5 class="mb-0">
+                        <i class="bi bi-diagram-3"></i>
+                        Network Links
+                    </h5>
+
+                </div>
+
+                <div class="card-body">
+
+                    <div class="row text-center">
+
+                        <div class="col-4">
+
+                            <h3>
+                                {{ total_links }}
+                            </h3>
+
+                            <small class="text-muted">
+                                Total
+                            </small>
+
+                        </div>
+
+                        <div class="col-4">
+
+                            <h3 class="text-success">
+                                {{ online_links }}
+                            </h3>
+
+                            <small class="text-muted">
+                                UP
+                            </small>
+
+                        </div>
+
+                        <div class="col-4">
+
+                            <h3 class="text-danger">
+                                {{ offline_links }}
+                            </h3>
+
+                            <small class="text-muted">
+                                DOWN
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Recent Devices + Alerts -->
+    <div class="row g-4">
+
+        <!-- Devices -->
+
+        <div class="col-xl-7">
+
+            <div class="card">
+
+                <div class="card-header d-flex justify-content-between align-items-center">
+
+                    <h5 class="mb-0">
+                        Recent Devices
+                    </h5>
+
+                    <a
+                        href="/network/devices"
+                        class="btn btn-sm btn-outline-primary"
+                    >
+                        View All
+                    </a>
+
+                </div>
+
+                <div class="card-body p-0">
+
+                    <div class="table-responsive">
+
+                        <table class="table table-hover mb-0">
+
+                            <thead>
+
+                                <tr>
+                                    <th>Name</th>
+                                    <th>IP Address</th>
+                                    <th>Vendor</th>
+                                    <th>Type</th>
+                                    <th>Status</th>
+                                </tr>
+
+                            </thead>
+
+                            <tbody>
+
+                            {% for device in recent_devices %}
+
+                                <tr>
+
+                                    <td>
+                                        {{ device.name }}
+                                    </td>
+
+                                    <td>
+                                        {{ device.ip_address }}
+                                    </td>
+
+                                    <td>
+                                        {{ device.vendor or "-" }}
+                                    </td>
+
+                                    <td>
+                                        {{ device.device_type }}
+                                    </td>
+
+                                    <td>
+
+                                        {% if device.status == "online" %}
+
+                                            <span class="badge bg-success">
+                                                Online
+                                            </span>
+
+                                        {% elif device.status == "offline" %}
+
+                                            <span class="badge bg-danger">
+                                                Offline
+                                            </span>
+
+                                        {% else %}
+
+                                            <span class="badge bg-secondary">
+                                                Unknown
+                                            </span>
+
+                                        {% endif %}
+
+                                    </td>
+
+                                </tr>
+
+                            {% else %}
+
+                                <tr>
+
+                                    <td
+                                        colspan="5"
+                                        class="text-center text-muted py-4"
+                                    >
+
+                                        No network devices registered.
+
+                                    </td>
+
+                                </tr>
+
+                            {% endfor %}
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Alerts -->
+
+        <div class="col-xl-5">
+
+            <div class="card">
+
+                <div class="card-header d-flex justify-content-between align-items-center">
+
+                    <h5 class="mb-0">
+                        Network Alerts
+                    </h5>
+
+                    <span class="badge bg-warning">
+                        {{ critical_alerts }} Critical
+                    </span>
+
+                </div>
+
+                <div class="card-body">
+
+                    {% for alert in recent_alerts %}
+
+                        <div class="border-bottom pb-3 mb-3">
+
+                            <div class="d-flex justify-content-between">
+
+                                <strong>
+                                    {{ alert.title }}
+                                </strong>
+
+                                {% if alert.severity == "critical" %}
+
+                                    <span class="badge bg-danger">
+                                        Critical
+                                    </span>
+
+                                {% elif alert.severity == "warning" %}
+
+                                    <span class="badge bg-warning text-dark">
+                                        Warning
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="badge bg-info">
+                                        Info
+                                    </span>
+
+                                {% endif %}
+
+                            </div>
+
+                            <small class="text-muted">
+                                {{ alert.message or "No additional information." }}
+                            </small>
+
+                        </div>
+
+                    {% else %}
+
+                        <div class="text-center text-muted py-4">
+
+                            <i class="bi bi-shield-check fs-1 text-success"></i>
+
+                            <p class="mt-2 mb-0">
+                                No active network alerts.
+                            </p>
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

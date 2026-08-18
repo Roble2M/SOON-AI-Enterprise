@@ -7,7 +7,10 @@ from app.routes.dependencies import require_login
 
 from app.services.dashboard_service import dashboard_service
 
-router = APIRouter(tags=["Dashboard"])
+router = APIRouter(
+    prefix="/dashboard",
+    tags=["Dashboard"],
+)
 
 templates = Jinja2Templates(directory="app/templates")
 

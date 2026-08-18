@@ -39,10 +39,16 @@ class AISettingsService:
     # -----------------------------------------
 
     def api_key(self):
-        return self.get(
+        key = self.get(
             "openai_api_key",
             "",
         )
+
+        print("=" * 60)
+        print("API KEY FROM DATABASE:", repr(key))
+        print("=" * 60)
+
+        return key
 
     # -----------------------------------------
     # Model

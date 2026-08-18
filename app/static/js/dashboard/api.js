@@ -1,3 +1,5 @@
+import { authHeaders } from "../auth/auth.js";
+
 const API_BASE = "/api/analytics";
 
 async function request(endpoint) {
@@ -22,6 +24,38 @@ export async function getOverview() {
 
 }
 
+// --------------------------------------------
+// Dashboard Overview
+// --------------------------------------------
+
+export async function getDashboardOverview() {
+
+    const response =
+        await fetch(
+            "/api/dashboard/overview",
+            {
+                method: "GET",
+
+                headers: {
+                    "Accept": "application/json",
+                    ...authHeaders(),
+                },
+
+                credentials: "include",
+            }
+        );
+
+    if (!response.ok) {
+
+        throw new Error(
+            `HTTP ${response.status} - /api/dashboard/overview`
+        );
+
+    }
+
+    return await response.json();
+
+}
 // --------------------------------------------
 // Providers
 // --------------------------------------------

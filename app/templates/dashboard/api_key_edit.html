@@ -1,0 +1,118 @@
+{% extends "layouts/dashboard.html" %}
+
+{% block title %}Edit API Key{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+
+    <div>
+
+        <h2>Edit API Key</h2>
+
+        <p>Update AI Provider Configuration</p>
+
+    </div>
+
+    <div>
+
+        <a href="/dashboard/api-keys" class="btn btn-secondary">
+
+            ← Back
+
+        </a>
+
+    </div>
+
+</div>
+
+<div class="card">
+
+    <form id="edit-api-key-form">
+
+        <div class="mb-3">
+
+            <label class="form-label">
+
+                Provider
+
+            </label>
+
+            <select
+                id="provider"
+                class="form-control">
+
+                <option value="OpenAI">OpenAI</option>
+                <option value="Anthropic">Anthropic</option>
+                <option value="Google">Google Gemini</option>
+                <option value="OpenRouter">OpenRouter</option>
+                <option value="DeepSeek">DeepSeek</option>
+                <option value="Groq">Groq</option>
+                <option value="Mistral">Mistral</option>
+                <option value="Azure OpenAI">Azure OpenAI</option>
+
+            </select>
+
+        </div>
+
+        <div class="mb-3">
+
+            <label>Name</label>
+
+            <input
+                id="name"
+                class="form-control">
+
+        </div>
+
+        <div class="mb-3">
+
+            <label>API Key</label>
+
+            <input
+                id="api_key"
+                type="password"
+                class="form-control">
+
+        </div>
+
+        <div class="mb-3">
+
+            <label>Default Model</label>
+
+            <input
+                id="default_model"
+                class="form-control">
+
+        </div>
+
+        <div class="mb-3 form-check">
+
+            <input
+                class="form-check-input"
+                type="checkbox"
+                id="is_active">
+
+            <label class="form-check-label">
+
+                Active
+
+            </label>
+
+        </div>
+
+        <button
+            class="btn btn-primary"
+            type="submit">
+
+            Save Changes
+
+        </button>
+
+    </form>
+
+</div>
+
+<script src="/static/js/dashboard/api_key_edit.js"></script>
+
+{% endblock %}

@@ -1,0 +1,84 @@
+{% extends "layouts/dashboard.html" %}
+
+{% block title %}API Keys{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+
+    <div>
+
+        <h2>API Keys</h2>
+        <p>Manage AI Provider API Keys</p>
+
+    </div>
+
+    <div>
+
+        <a href="/dashboard/api-keys/create" class="btn btn-primary">
+            + New API Key
+        </a>
+
+    </div>
+
+</div>
+
+<div class="row">
+
+    <div class="card">
+
+        <h4>Total Keys</h4>
+
+        <h2 id="total-keys">0</h2>
+
+    </div>
+
+    <div class="card">
+
+        <h4>Active</h4>
+
+        <h2 id="active-keys">0</h2>
+
+    </div>
+
+    <div class="card">
+
+        <h4>Inactive</h4>
+
+        <h2 id="inactive-keys">0</h2>
+
+    </div>
+
+</div>
+
+<div class="card">
+
+    <table class="table" id="api-key-table">
+
+        <thead>
+
+            <tr>
+
+                <th>ID</th>
+                <th>Name</th>
+                <th>Provider</th>
+                <th>Model</th>
+                <th>Status</th>
+                <th>Requests</th>
+                <th>Actions</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+        </tbody>
+
+    </table>
+
+</div>
+
+<script src="/static/js/dashboard/api_keys.js"></script>
+
+{% endblock %}

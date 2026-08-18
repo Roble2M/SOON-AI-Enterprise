@@ -5,7 +5,58 @@
 {% include "partials/dashboard/dashboard_header.html" %}
 {% include "partials/dashboard/dashboard_kpis.html" %}
 {% include "dashboard/charts.html" %}
+{% include "dashboard/chat_dashboard.html" %}
+{% include "dashboard/notifications.html" %}
+{% include "dashboard/permissions.html" %}
+{% include "dashboard/audit_logs.html" %}
+{% include "dashboard/audit_log_details.html" %}
+<div class="row g-4 mt-1">
 
+    <!-- Quick Actions -->
+
+    <div class="col-xl-6">
+
+        {% include "dashboard/quick_actions.html" %}
+
+    </div>
+
+
+    <!-- System Status -->
+
+    <div class="col-xl-6">
+
+        {% include "dashboard/system_status.html" %}
+
+    </div>
+
+
+    <!-- Recent Activity -->
+
+    <div class="col-xl-6">
+
+        {% include "dashboard/activity.html" %}
+
+    </div>
+
+
+    <!-- Recent Users -->
+
+    <div class="col-xl-6">
+
+        {% include "dashboard/recent_users.html" %}
+
+    </div>
+
+
+    <!-- Recent Chats -->
+
+    <div class="col-xl-6">
+
+        {% include "dashboard/recent_chats.html" %}
+
+    </div>
+
+</div>
 <div class="row mt-4">
 
     <div class="col-lg-8">
@@ -36,7 +87,7 @@
 
                     <td>{{ document.original_name }}</td>
 
-                    <td>{{ document.category }}</td>
+                    <td>{{ document.file_type }}</td>
 
                     <td>{{ document.created_at.strftime("%Y-%m-%d") }}</td>
 
@@ -90,5 +141,16 @@ const chartValues = {{ chart_values | default([]) | tojson }};
 </script>
 
 <script type="module" src="/static/js/dashboard/index.js"></script>
+<script src="/static/js/dashboard/chat_dashboard_api.js"></script>
+<script src="/static/js/dashboard/chat_dashboard_ui.js"></script>
+<script src="/static/js/dashboard/chat_dashboard.js"></script>
+<script src="/static/js/dashboard/activity.js"></script>
+<script src="/static/js/dashboard/quick_actions.js"></script>
+<script src="/static/js/dashboard/system_status.js"></script>
+<script src="/static/js/dashboard/notifications.js"></script>
+<script src="/static/js/dashboard/permissions.js"></script>
+<script src="/static/js/dashboard/audit_logs.js"></script>
+<script src="/static/js/dashboard/audit_log_details.js"></script>
+
 
 {% endblock %}

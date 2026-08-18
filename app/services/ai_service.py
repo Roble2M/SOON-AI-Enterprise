@@ -48,9 +48,11 @@ class AIService:
     # -----------------------------------------
 
     def ask(
-        self,
-        prompt: str,
-    ):
+       self,
+       prompt: str,
+       user_id: int | None = None,
+       chat_id: int | None = None,
+   ):
 
         response = self.manager.provider().chat(
             prompt,
@@ -59,8 +61,8 @@ class AIService:
         try:
 
             self.usage_service.record(
-                user_id=None,
-                chat_id=None,
+                user_id=user_id,
+                chat_id=chat_id,
                 provider=response.provider,
                 model=response.model,
                 prompt_tokens=response.usage.prompt_tokens,
@@ -69,7 +71,7 @@ class AIService:
                 latency=response.usage.latency,
                 estimated_cost=response.usage.estimated_cost,
                 status="success",
-            )
+    )
 
         except Exception as ex:
 

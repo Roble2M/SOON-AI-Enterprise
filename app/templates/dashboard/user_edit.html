@@ -1,0 +1,59 @@
+async function loadUserProfile(id) {
+
+    try {
+
+        const response = await fetch(`/api/users/${id}`);
+
+        const user = await response.json();
+
+        document.getElementById("profileName").textContent =
+            user.full_name;
+
+        document.getElementById("profileEmail").textContent =
+            user.email;
+
+        document.getElementById("profileUsername").textContent =
+            user.username;
+
+        document.getElementById("profileRole").textContent =
+            user.role;
+
+        document.getElementById("profileStatus").innerHTML =
+            user.is_active
+                ? '<span class="badge bg-success">Active</span>'
+                : '<span class="badge bg-danger">Disabled</span>';
+
+        document.getElementById("profileCreated").textContent =
+            new Date(user.created_at).toLocaleString();
+
+    }
+    catch (err) {
+
+        console.error(err);
+
+    }
+
+}
+
+function editCurrentUser() {
+
+    const id =
+        new URLSearchParams(window.location.search).get("id");
+
+    location.href =
+        `/dashboard/users/edit?id=${id}`;
+
+}
+
+window.addEventListener("load", () => {
+
+    const id =
+        new URLSearchParams(window.location.search).get("id");
+
+    if (id) {
+
+        loadUserProfile(id);
+
+    }
+
+});
